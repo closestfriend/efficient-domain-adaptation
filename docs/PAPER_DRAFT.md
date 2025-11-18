@@ -13,7 +13,7 @@
 
 Fine-tuning large language models for specialized domains traditionally requires tens of thousands of training examples, limiting accessibility for researchers and practitioners with domain expertise but limited data collection resources. Recent work has explored synthetic data generation through automated bootstrapping, but these approaches lack the domain expertise and reasoning patterns needed for specialized fields. We present a novel methodology where training data is **authored through iterative discussions with LLMs**, providing researchers direct control over domain expertise injection and reasoning pattern curation.
 
-Using this approach, we generated 1,213 examples focused on continental philosophy and speculative reasoning. Through controlled experiments across multiple architectures (Qwen 2.5 3B, Llama 3.2 3B, Qwen 2.5 0.5B) and rigorous multi-judge validation across three independent laboratories (Anthropic, OpenAI, Google), we demonstrate that our best model achieves **91.2% win rate on in-domain tasks**, with all architectures showing 77-91% performance against baseline models. Our multi-judge evaluation demonstrates unanimous consensus across all four judges (78.9-95.2% individual win rates) with 91.2% pairwise agreement between independent laboratories (GPT-4o ↔ Gemini), validating genuine quality improvements rather than judge-specific biases. Our approach requires minimal computational resources (~$3 training cost on cloud GPUs) with substantially fewer examples than typical fine-tuning datasets.
+Using this approach, we generated 1,213 examples focused on continental philosophy and speculative reasoning. Through controlled experiments across multiple architectures (Qwen 2.5 3B, Llama 3.2 3B, Qwen 2.5 0.5B) and rigorous multi-judge validation across three independent laboratories (Anthropic, OpenAI, Google), we demonstrate that our best model achieves **91.2% win rate on in-domain tasks**, with 3B architectures showing 80-91% performance and 0.5B showing 72% comprehensive performance against baseline models. Our multi-judge evaluation demonstrates unanimous consensus across all four judges (78.9-95.2% individual win rates) with 91.2% pairwise agreement between independent laboratories (GPT-4o ↔ Gemini), validating genuine quality improvements rather than judge-specific biases. Our approach requires minimal computational resources (~$3 training cost on cloud GPUs) with substantially fewer examples than typical fine-tuning datasets.
 
 Our results demonstrate that **human-directed data authoring**—where LLMs serve as authoring tools rather than autonomous generators—offers a reproducible, cost-effective framework for domain-specific fine-tuning applicable to any specialized field. We release our code, evaluation framework, and representative data samples to facilitate adoption of this methodology.
 
@@ -45,11 +45,13 @@ Our work makes the following contributions:
 
 ### 1.2 Key Results Summary
 
-| Base Model | Win Rate (In-Domain) | Multi-Judge Validation |
-|------------|---------------------|------------------------|
-| Qwen 2.5 3B | 91.2% | 4 judges (3 labs) |
-| Llama 3.2 3B | 80.4% | 4 judges (3 labs) |
-| Qwen 2.5 0.5B | 71.9% | 4 judges (3 labs) |
+| Base Model | Win Rate | Multi-Judge Validation |
+|------------|----------|------------------------|
+| Qwen 2.5 3B | 91.2% (in-domain) | 4 judges (3 labs) |
+| Llama 3.2 3B | 80.4% (in-domain) | 4 judges (3 labs) |
+| Qwen 2.5 0.5B | 72% (comprehensive)* | 4 judges (3 labs) |
+
+*The 0.5B model was evaluated comprehensively across both in-domain and out-of-domain tasks (n=57), achieving 72% overall win rate with 77% in-domain (n=13) and 40% out-of-domain (n=15). The 3B models show in-domain performance only (n=42-57).
 
 **Validation Robustness:** Unanimous strong preference across all judges (78.9-95.2%); 91.2% cross-lab pairwise agreement (GPT-4o ↔ Gemini 2.5 Flash Lite)
 
@@ -176,6 +178,10 @@ To rigorously evaluate fine-tuned models against their baselines, we employ blin
 3. **Randomization**: Presentation order randomized per prompt to control position bias (Shi et al., 2024)
 4. **Blind Evaluation**: Judges evaluate without knowledge of which response is from which model
 
+**Domain Definitions:**
+- **In-domain tasks**: Prompts within the training data domains (continental philosophy, speculative reasoning, creative writing, cultural criticism)
+- **Out-of-domain tasks**: Prompts from domains not represented in training (coding, mathematics, practical how-to, factual knowledge)
+
 **Multi-Judge Framework:**
 
 To address single-judge reliability concerns, we employ four independent judges:
@@ -266,7 +272,7 @@ The same training data produces substantially different results across architect
 **Insights:**
 1. **Qwen 2.5 shows the strongest alignment** with philosophical discourse patterns (91.2% win rate)
 2. **Llama 3.2 maintains strong performance** (80.4% average across judges)
-3. **Model size matters significantly**: 3B models substantially outperform 0.5B (80-91% vs. 72%)
+3. **Model size matters significantly**: 3B models substantially outperform 0.5B (80-91% vs. 72% comprehensive)
 
 ![Figure 1: Win Rates by Architecture](figures/figure1_win_rates_by_architecture.png)
 *Figure 1: Win rates across three model architectures trained on identical data (1,213 examples, 2 epochs). Qwen 2.5 3B achieves 91.2% win rate, demonstrating strongest alignment with philosophical discourse patterns. All models substantially exceed random baseline (50%), with performance correlated to model size.*
@@ -290,10 +296,12 @@ This variance suggests different judges weight evaluation criteria differently (
 
 ### 4.4 Domain Performance Analysis
 
+**Domain Definitions:** As defined in Section 3.3, *in-domain tasks* are prompts within training data domains (continental philosophy, speculative reasoning, creative writing, cultural criticism), while *out-of-domain tasks* are prompts from domains not represented in training (coding, mathematics, practical how-to, factual knowledge).
+
 **In-Domain Performance (All Models):**
 - Qwen 2.5 3B: 91.2% overall (philosophy 70%, brainstorming 90%, creative 100%)
-- Llama 3.2 3B: 80.4% overall  
-- Qwen 2.5 0.5B: 77% in-domain
+- Llama 3.2 3B: 80.4% overall
+- Qwen 2.5 0.5B: 77% in-domain (n=13), 72% comprehensive (n=57)
 
 **Out-of-Domain Performance:**
 
@@ -309,7 +317,7 @@ Different architectures exhibit distinct trade-offs between domain specializatio
 
 - **Qwen 2.5 3B**: Highest specialization (91.2% in-domain) with moderate general capability (47% out-of-domain)
 - **Llama 3.2 3B**: Lower specialization (80.4% in-domain) but **best general capability preservation** (60% out-of-domain)
-- **Size matters**: 3B models substantially outperform 0.5B on both in-domain (80-91% vs. 77%) and out-of-domain (47-60% vs. 40%)
+- **Size matters**: 3B models substantially outperform 0.5B on both in-domain (80-91% vs. 77% from n=13 in-domain subset) and out-of-domain (47-60% vs. 40%)
 
 **Task-Level Variance:** Performance varies significantly by task category. For instance, Llama 3.2 3B achieves 100% on creative tasks but 0% on practical tasks (n=3 each), while Qwen 2.5 3B shows the opposite pattern (67% practical, 67% creative). This suggests that fine-tuning induces architecture-specific shifts in capability profiles rather than uniform degradation or preservation across all task types. Small sample sizes per category (n=3) mean these patterns should be interpreted as directional indicators rather than definitive characterizations.
 
@@ -319,7 +327,7 @@ Notably, **no model shows catastrophic forgetting**—all maintain >40% competen
 *Figure 4: In-domain versus out-of-domain performance across architectures. Qwen 2.5 3B shows highest domain specialization (91.2% in-domain) with moderate out-of-domain retention (47%). Llama 3.2 3B demonstrates best general capability preservation (60% out-of-domain) with strong in-domain performance (80.4%). All models maintain competence above random baseline (50%) across both domains.*
 
 ![Figure 5: No Catastrophic Forgetting](figures/figure5_no_catastrophic_forgetting.png)
-*Figure 5: All fine-tuned models maintain >40% out-of-domain competence despite strong domain specialization (77-91% in-domain win rates). The comparison with baseline out-of-domain performance demonstrates that domain-specific fine-tuning achieves specialization without catastrophic forgetting. Llama 3.2 3B maintains out-of-domain performance (58%→60%) while gaining substantial in-domain expertise.*
+*Figure 5: All fine-tuned models maintain >40% out-of-domain competence despite strong domain specialization. 3B models achieve 80-91% in-domain win rates with 47-60% out-of-domain retention. The 0.5B model shows 77% in-domain (n=13 subset) and 72% comprehensive (n=57 including out-of-domain) win rates, demonstrating that domain-specific fine-tuning achieves specialization without catastrophic forgetting. Llama 3.2 3B maintains out-of-domain performance while gaining substantial in-domain expertise.*
 
 ---
 
