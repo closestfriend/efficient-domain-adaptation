@@ -1,10 +1,11 @@
 # Human-Curated Data Authoring with LLMs: A Small-Data Approach to Domain Adaptation
 
-**Authors:** Hunter Karman  
-**Affiliation:** Independent Researcher  
-**Contact:** hnshokrian@gmail.com  
-**Code:** https://github.com/closestfriend/efficient-domain-adaptation  
-**Models:** https://huggingface.co/closestfriend  
+**Authors:** Hunter Karman
+**Affiliation:** Independent Researcher
+**Contact:** hnshokrian@gmail.com
+**Code:** https://github.com/closestfriend/efficient-domain-adaptation
+**Models:** https://huggingface.co/closestfriend
+**DOI:** https://doi.org/10.5281/zenodo.17657738
 **Date:** November 2025
 
 ---
