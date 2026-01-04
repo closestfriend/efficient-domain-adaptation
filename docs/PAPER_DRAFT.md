@@ -18,7 +18,7 @@ Using this approach, we generated 1,213 examples focused on continental philosop
 
 Our results demonstrate that **human-directed data authoring**—where LLMs serve as authoring tools rather than autonomous generators—offers a reproducible, cost-effective framework for domain-specific fine-tuning applicable to any specialized field. We release our code, evaluation framework, and representative data samples to facilitate adoption of this methodology.
 
-**Keywords:** Domain adaptation, parameter-efficient fine-tuning, LoRA, synthetic data generation, LLM evaluation, multi-judge validation
+**Keywords:** Domain adaptation, parameter-efficient fine-tuning, LoRA, hybrid data generation, synthetic data generation, LLM evaluation, multi-judge validation
 
 ---
 
