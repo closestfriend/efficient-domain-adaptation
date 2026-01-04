@@ -84,6 +84,8 @@ Recent work has explored methods to mitigate these biases, including uncertainty
 
 Prior work has explored few-shot learning and efficient fine-tuning with limited data, demonstrating that quality can outweigh quantity in specific contexts. However, these approaches typically focus on transfer learning from related domains rather than generating domain-specific training data. Our work demonstrates that **authored** examples—where domain experts direct LLM discussions to capture specialized reasoning patterns—can achieve strong performance with substantially fewer examples than typical instruction-tuning datasets, which often contain tens of thousands of examples (Wang et al., 2022).
 
+Recent theoretical work has formalized why quality may outweigh quantity in domain adaptation. Li et al. (2025) argue that LLM-based agents trained through behaviorist "demographics in, behavior out" paradigms suffer from identity flattening, untraceable post-hoc rationalizations, and inability to adapt beliefs coherently under intervention. They propose that authentic cognitive simulation requires reasoning that is *causal* (structured around cause-consequence relationships), *compositional* (built from reusable cognitive motifs), and *revisable* (beliefs adapt dynamically to new information). Our human-directed authoring process naturally encodes these properties: expert curation ensures causal reasoning patterns, iterative refinement builds compositional structures, and the multi-response sampling approach teaches the model revisable response distributions rather than fixed mappings.
+
 ---
 
 ## 3. Methodology
@@ -150,9 +152,7 @@ LoraConfig(
 ```python
 SFTConfig(
     num_train_epochs=2,
-    per_device_train_batch_size=1,  # 3B models
-    gradient_accumulation_steps=8,   # 3B models
-    effective_batch_size=8,
+    effective_batch_size=8,        # Constant across all models
     learning_rate=2e-4,
     lr_scheduler_type='linear',
     warmup_steps=20,
@@ -160,6 +160,13 @@ SFTConfig(
     bf16=True
 )
 ```
+
+**Per-Architecture Batch Configurations:**
+- **Qwen 2.5 3B**: `per_device_train_batch_size=1`, `gradient_accumulation_steps=8`
+- **Llama 3.2 3B**: `per_device_train_batch_size=2`, `gradient_accumulation_steps=4`
+- **Qwen 2.5 0.5B**: `per_device_train_batch_size=2`, `gradient_accumulation_steps=4`
+
+*Note: Per-device batch size varied by architecture due to memory constraints, but effective batch size (8) was held constant to ensure comparable optimization dynamics across all models.*
 
 **Models Trained:**
 1. Qwen/Qwen2.5-3B-Instruct (3B parameters, 290 steps, RunPod RTX 5090)
@@ -373,6 +380,12 @@ Our multi-response sampling approach (202 unique prompts, 1,213 total responses)
 
 This distribution learning may explain why our approach achieves strong generalization with relatively few unique prompts—the model learns the **variance within valid answers**, not just the answers themselves.
 
+**5. Cognitive Grounding**
+
+Recent theoretical work provides a framework for understanding why human-directed authoring outperforms automated approaches. Li et al. (2025) argue that current LLM agent simulations remain trapped in a behaviorist paradigm that produces surface-level plausibility without internal coherence. They identify three properties essential for authentic reasoning: *causal* structure (cause-consequence relationships), *compositional* organization (reusable cognitive motifs), and *revisable* beliefs (dynamic adaptation to new information).
+
+Our authoring methodology implicitly satisfies these criteria. Expert-directed discussions naturally produce causal reasoning chains—philosophical arguments build from premises to conclusions through traceable logical steps. The iterative refinement process creates compositional patterns—recurring analytical moves (phenomenological bracketing, dialectical synthesis, conceptual reframing) that transfer across topics. And multi-response sampling teaches revisability—the model learns that multiple valid responses exist for each prompt, encoding flexibility rather than rigid memorization. This alignment with cognitively-grounded reasoning principles may explain why 1,213 curated examples outperform orders-of-magnitude larger synthetic datasets that lack these structural properties.
+
 ### 5.2 Cost-Effectiveness Analysis
 
 **Traditional Approach:**
@@ -543,6 +556,8 @@ All models are released under their respective base model licenses (Apache 2.0 f
 **Houlsby, N., Giurgiu, A., Jastrzebski, S., Morrone, B., de Laroussilhe, Q., Gesmundo, A., Attariyan, M., & Gelly, S. (2019).** Parameter-Efficient Transfer Learning for NLP. *Proceedings of the 36th International Conference on Machine Learning (ICML)*. https://arxiv.org/abs/1902.00751
 
 **Hu, E. J., et al. (2021).** LoRA: Low-Rank Adaptation of Large Language Models. *arXiv preprint arXiv:2106.09685*. https://arxiv.org/abs/2106.09685
+
+**Li, C. J., Wu, J., Mo, Z., Qu, A., Tang, Y., Zhao, K. I., Gan, Y., Fan, J., Yu, J., Zhao, J., Liang, P. P., Alonso, L., & Larson, K. (2025).** Position: Simulating Society Requires Simulating Thought. *arXiv preprint arXiv:2506.06958*. https://arxiv.org/abs/2506.06958
 
 **Li, X. L., & Liang, P. (2021).** Prefix-Tuning: Optimizing Continuous Prompts for Generation. *Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics (ACL)*. https://arxiv.org/abs/2101.00190
 
