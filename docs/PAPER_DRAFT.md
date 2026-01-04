@@ -5,7 +5,7 @@
 **Contact:** hnshokrian@gmail.com
 **Code:** https://github.com/closestfriend/efficient-domain-adaptation
 **Models:** https://huggingface.co/closestfriend
-**DOI:** https://doi.org/10.5281/zenodo.17657738
+**DOI:** https://doi.org/10.5281/zenodo.17657737
 **Date:** November 2025
 
 ---
