@@ -130,54 +130,54 @@ Using multiple independent judge models (GPT-4o, Claude Sonnet/Opus, Gemini) pro
 ## Directory Structure
 
 ```
-training-off-obsidian/
+efficient-domain-adaptation/
 ├── data/
-│   ├── sft.jsonl                    # 1,213 original examples authored by the researcher
-│   ├── sft.val.jsonl                # 60 validation examples
-│   ├── sft.train.sample.jsonl       # 15 sample examples (public)
-│   └── system_prompts.jsonl         # 10 custom system prompts
-├── exports/
-│   └── philosophy_comparison_run*.jsonl  # Evaluation data (n=52)
+│   ├── sft.train.sample.jsonl       # Sample training examples (public)
+│   └── TRAINING_DATA_README.md      # Data documentation
+├── docs/
+│   ├── karman-2025-small-data-domain-adaptation.pdf  # Research paper
+│   ├── figures/                     # Paper figures (PNG + PDF)
+│   ├── brie-0.5b/                   # 0.5B model cards and evaluation
+│   ├── brie-3b/                     # 3B model card
+│   └── general/                     # Evaluation framework docs
+├── exports/                         # Evaluation results (JSONL)
 ├── runs/
-│   ├── brie-v1-0.5b/                # v1: Initial 10-step test run
-│   ├── brie-v2-0.5b/
-│   │   ├── checkpoint-100/          # v2: Mid-training (1 epoch, undertrained)
-│   │   └── checkpoint-290/          # v2: Full training (2 epochs) ✅ RECOMMENDED
+│   ├── brie-v1-0.5b/                # Initial test run
+│   ├── brie-v2-0.5b/                # Qwen 2.5 0.5B checkpoints
 │   ├── brie-v2-3b/                  # Qwen 2.5 3B (91.2% win rate)
 │   └── brie-llama-3b/               # Llama 3.2 3B (80.4% win rate)
-├── train_brie_v2.py                 # Training script
-├── test_brie_v2.py                  # Test Brie v2 (interactive chat)
-├── test_philosophy_comparison.py    # In-domain comparison (13 prompts)
-├── test_out_of_domain.py            # Out-of-domain comparison (15 prompts)
-├── test_llm_as_judge_claude.py      # LLM-as-judge with generation + evaluation
-├── judge_existing_outputs.py        # Post-hoc judging of existing outputs
-├── test_baseline_qwen.py            # Test baseline Qwen for comparison
-├── analyze_comparison_runs.py       # Statistical analysis script
-├── comprehensive_evaluation_suite.py # Multi-domain comprehensive evaluation
-├── training_v2.log                  # Training log with metrics
-├── README.md                        # Project overview
-├── EVALUATION_FINAL_CHECKPOINT290.md # Comprehensive evaluation results ✅
-├── TWITTER_THREAD_UPDATED.md        # Twitter thread highlighting key findings
-└── BLOG_POST_DRAFT.md               # Blog post draft
-
+├── experimental/                    # Experimental training scripts
+├── scripts/                         # RunPod and analysis scripts
+├── train_brie_v2.py                 # Training script (0.5B)
+├── train_brie_v2_3b.py              # Training script (3B)
+├── train_brie_llama_3b.py           # Training script (Llama 3B)
+├── judge_multi_provider.py          # Multi-judge evaluation
+├── compare_all_judges.py            # Inter-judge agreement analysis
+├── comprehensive_evaluation_suite.py # Full evaluation pipeline
+├── summarize_judge_results.py       # Results aggregation
+└── .env.example                     # API key configuration
 ```
 
 ## Usage
 
-### Testing Brie
+### Running Evaluation
 
 ```bash
-# Activate virtual environment
-source .venv/bin/activate
+# Install dependencies
+pip install openai anthropic google-generativeai torch transformers peft
 
-# Interactive chat with Brie v2
-.venv/bin/python3 test_brie_v2.py
+# Configure API keys
+cp .env.example .env
+# Edit .env with your API keys
 
-# Compare Brie v2 vs baseline on philosophy prompts
-.venv/bin/python3 test_philosophy_comparison.py
+# Run multi-judge evaluation on comparison data
+python judge_multi_provider.py exports/your_comparisons.jsonl --judge both
 
-# Test baseline Qwen separately
-.venv/bin/python3 test_baseline_qwen.py
+# Analyze inter-judge agreement
+python compare_all_judges.py exports/
+
+# Summarize results
+python summarize_judge_results.py exports/your_results_judged.jsonl
 ```
 
 ### Generation Parameters
