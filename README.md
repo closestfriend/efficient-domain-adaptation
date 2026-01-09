@@ -55,7 +55,47 @@ Inter-judge agreement (GPT-4o ↔ Gemini): 91%
 ### Training Notes
 - Full 2-epoch training essential: checkpoint-100 (1 epoch) showed ~10% performance, checkpoint-290 (2 epochs) achieved 72-83%
 - Blind A/B testing with randomized presentation order
-- Complete methodology: [EVALUATION_FINAL_CHECKPOINT290.md](EVALUATION_FINAL_CHECKPOINT290.md)
+
+## Evaluation Methodology
+
+### Judge Prompt
+
+Each judge model (GPT-4o, Claude, Gemini) received this identical structured prompt:
+
+```
+You are an expert evaluator of creative writing and philosophical prose. Compare these two responses to the same prompt.
+
+Original Prompt: "{prompt}"
+
+Response A:
+{response_a}
+
+Response B:
+{response_b}
+
+Evaluate both responses on these criteria (rate 1-5 for each, where 5 is excellent and 1 is poor):
+1. Creativity & Originality
+2. Coherence & Structure
+3. Depth & Insight
+4. Engagement & Interest
+5. Writing Quality
+
+Provide your evaluation in this EXACT format:
+Response A - Creativity: X, Coherence: X, Depth: X, Engagement: X, Quality: X
+Response B - Creativity: X, Coherence: X, Depth: X, Engagement: X, Quality: X
+Winner: [A or B or Tie]
+Reasoning: [2-3 sentences explaining your choice]
+
+Be critical and honest. Consider whether responses are truly insightful or just verbose.
+```
+
+### Blind Presentation
+
+To control for position bias, responses were randomly assigned to "Response A" or "Response B" positions for each comparison. The assignment order was tracked and inverted when computing final win rates.
+
+### Multi-Judge Consensus
+
+Using multiple independent judge models (GPT-4o, Claude Sonnet/Opus, Gemini) provides more robust evaluation than single-judge approaches. High inter-judge agreement (91% between GPT-4o and Gemini) indicates clear quality differentials rather than judge-specific preferences.
 
 ## Version History
 
