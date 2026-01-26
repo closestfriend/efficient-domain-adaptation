@@ -52,6 +52,32 @@ Inter-judge agreement (GPT-4o ↔ Gemini): 91%
 ### Out-of-Domain Performance (Qwen 0.5B)
 40% win rate on coding, math, and practical tasks - expected trade-off for domain specialization.
 
+### Latest Frontier Model Comparisons (Preliminary)
+
+*Note: These are preliminary results with newer generation models. More thorough evaluations coming soon!*
+
+**In-Domain Performance (Brie 3B on 57 comprehensive prompts):**
+
+| Model | Win Rate |
+|-------|----------|
+| Gemini 3 | 82.9% |
+| Claude Haiku 4.5 | 80.7% |
+| GPT-5 | 75.4%* |
+| Claude Sonnet 4.5 | 71.9% |
+
+*\*GPT-5 shows ~97% raw rate but many parsing failures; 75.4% excludes failures*
+
+**Out-of-Domain Performance (15 prompts):**
+
+| Model | Win Rate | Notes |
+|-------|----------|-------|
+| Claude Sonnet 4.5 | 60.0% | |
+| GPT-5 | 46.7% | |
+| Gemini 3 | 40.0% | 1 tie |
+| Claude Haiku 4.5 | 6.7% | 12 unknowns (parsing issues) |
+
+
+
 ### Training Notes
 - Full 2-epoch training essential: checkpoint-100 (1 epoch) showed ~10% performance, checkpoint-290 (2 epochs) achieved 72-83%
 - Blind A/B testing with randomized presentation order
