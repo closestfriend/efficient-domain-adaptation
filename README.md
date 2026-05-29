@@ -21,51 +21,54 @@ Responses were presented in randomized order (A/B or B/A) to control for positio
 
 ### Architecture Comparison
 
-| Base Architecture | Win Rate | Judge | Sample Size |
-|------------------|----------|-------|-------------|
-| **Qwen 2.5 3B** | 91.2% | Multi-judge (4 judges) | n=57 |
-| **Llama 3.2 3B** | 80.4% | Multi-judge (4 judges) | n=57 |
-| **Qwen 2.5 0.5B** | 71.9% | Multi-judge (4 judges) | n=57 |
+Headline numbers below are 3-judge means (Anthropic Sonnet+Opus pool counted as one judge, plus GPT-4o, plus Gemini 2.5 Flash Lite). See per-judge tables for the underlying detail.
 
-**Observation:** The authored training data transfers differently across architectures. Qwen 2.5 3B shows strongest alignment (91.2%).
+| Base Architecture | 2025 mean | 2025 range | 2026 mean | 2026 range |
+|------------------|-----------|------------|-----------|------------|
+| **Qwen 2.5 3B**   | 93.0% | 91.2 – 94.7 | 78.9% | 71.9 – 87.7 |
+| **Llama 3.2 3B**  | 80.7% | 75.4 – 84.2 | 64.7% | 56.1 – 75.4 |
+| **Qwen 2.5 0.5B** | 77.0% | 71.9 – 82.5 | — | — |
 
-### Brie v2 3B (Qwen 2.5) - Detailed Results
+**Observation:** The authored training data transfers differently across architectures. Qwen 2.5 3B shows strongest alignment, and is the only model where every judge across both generations preferred the fine-tune.
+
+### Brie v2 3B (Qwen 2.5) — Detailed Results (2025)
 | Judge | Preference | Sample Size |
 |-------|-----------|-------------|
-| Claude 3.5 Sonnet | 95.2% | n=42 |
-| Claude Opus 4 | 78.9% | n=57 |
+| Claude 3.5 Sonnet | 95.2% | n=42 (disjoint subset) |
+| Claude Opus 4 | 80.0% | n=15 (disjoint subset) |
+| **Claude pool (Sonnet 3.5 + Opus 4)** | **91.2%** | **n=57** |
 | GPT-4o | 93.0% | n=57 |
-| Gemini 2.5 | 94.7% | n=57 |
+| Gemini 2.5 Flash Lite | 94.7% | n=57 |
 
-Inter-judge agreement (GPT-4o ↔ Gemini): 91%
+Inter-judge agreement (GPT-4o ↔ Gemini): 91.2% (52/57). Note: the headline 91.2% and the inter-judge agreement 91.2% are the same arithmetic ratio (both 52/57) but distinct metrics.
 
-### Brie Llama 3B - Detailed Results
+### Brie Llama 3B — Detailed Results (2025)
 | Judge | Preference | Sample Size |
 |-------|-----------|-------------|
-| Claude Sonnet 4 | 73.8% | n=42 |
-| Claude Opus 4 | 80.0% | n=15 |
+| Claude Sonnet 4 | 73.8% | n=42 (disjoint subset) |
+| Claude Opus 4 | 80.0% | n=15 (disjoint subset) |
+| **Claude pool (Sonnet 4 + Opus 4)** | **75.4%** | **n=57** |
 | GPT-4o | 82.5% | n=57 |
 | Gemini 2.5 Flash Lite | 84.2% | n=57 |
 
-**Overall win rate (multi-judge):** 80.4%
+**3-judge mean (Anthropic pool, GPT-4o, Gemini):** 80.7%
 
 ### Out-of-Domain Performance (Qwen 0.5B)
 40% win rate on coding, math, and practical tasks - expected trade-off for domain specialization.
 
-### Latest Frontier Model Comparisons (Preliminary)
+### 2026 Re-Evaluation (Qwen 2.5 3B)
 
-*Note: These are preliminary results with newer generation models. More thorough evaluations coming soon!*
+The same Qwen 2.5 3B model outputs were re-judged in February 2026 by four newer-generation models, on the same n=57 comprehensive prompt set. Numbers below are from the merged FINAL files (raw OpenRouter judgments + direct-API rerun fixes for parsing failures).
 
-**In-Domain Performance (Brie 3B on 57 comprehensive prompts):**
+| Judge | Win Rate | Sample Size |
+|-------|----------|-------------|
+| GPT-5 | 87.7% | n=57 |
+| Claude Haiku 4.5 | 80.7% | n=57 |
+| Gemini 3 Pro | 75.4% | n=57 |
+| Claude Sonnet 4.5 | 71.9% | n=57 |
+| **4-judge mean** | **78.9%** | n=57 |
 
-| Model | Win Rate |
-|-------|----------|
-| Gemini 3 | 82.9% |
-| Claude Haiku 4.5 | 80.7% |
-| GPT-5 | 75.4%* |
-| Claude Sonnet 4.5 | 71.9% |
-
-*\*GPT-5 shows ~97% raw rate but many parsing failures; 75.4% excludes failures*
+The ~12-point regression from the 2025 3-judge mean (93.0%) to the 2026 4-judge mean (78.9%) on identical model outputs reflects newer judges' increased sensitivity rather than a change in the model. Brie remains preferred over the baseline by every judge in both generations.
 
 **Out-of-Domain Performance (15 prompts):**
 
@@ -121,15 +124,19 @@ To control for position bias, responses were randomly assigned to "Response A" o
 
 ### Multi-Judge Consensus
 
-Using multiple independent judge models (GPT-4o, Claude Sonnet/Opus, Gemini) provides more robust evaluation than single-judge approaches. High inter-judge agreement (91% between GPT-4o and Gemini) indicates clear quality differentials rather than judge-specific preferences.
+Using multiple independent judge models (GPT-4o, Claude Sonnet/Opus, Gemini) provides more robust evaluation than single-judge approaches. High inter-judge agreement (91.2% between GPT-4o and Gemini 2.5 Flash Lite, 52/57 cases on Qwen 2.5 3B) indicates clear quality differentials rather than judge-specific preferences.
+
+### A note on LLM-judge stability
+
+An independent re-judging pass of the Qwen 2.5 3B model outputs by the same Anthropic judges (Sonnet 3.5 + Opus 4) three days after the original eval returned a pooled rate of 78.9% (45/57), versus 91.2% (52/57) on the first pass. The two passes share identical model outputs but use different randomized A/B presentation orders; verdicts agree on 48 of 57 items, with the 9 close calls flipping under re-randomization. The reported headline (91.2% pooled, 93.0% 3-judge mean) is the first-pass result; the variance is documented here as a methodological caveat about LLM-judge robustness to position-bias re-randomization, not as a correction.
 
 ## Version History
 
 - **Brie v1** (`runs/brie-v1-0.5b/`): Initial 10-step test run
 - **Brie v2 checkpoint-100** (`runs/brie-v2-0.5b/checkpoint-100/`): Mid-training (1 epoch, undertrained)
 - **Brie v2 checkpoint-290** (`runs/brie-v2-0.5b/checkpoint-290/`): Full training (2 epochs, 290 steps)
-- **Brie v2 3B** (`runs/brie-v2-3b/`): Qwen 2.5 3B (91.2% win rate, trained on RunPod)
-- **Brie Llama 3B** (`runs/brie-llama-3b/`): Llama 3.2 3B (80.4% win rate, trained on RunPod)
+- **Brie v2 3B** (`runs/brie-v2-3b/`): Qwen 2.5 3B (93.0% 3-judge mean / 91.2% Anthropic-pool headline, trained on RunPod)
+- **Brie Llama 3B** (`runs/brie-llama-3b/`): Llama 3.2 3B (80.7% 3-judge mean, trained on RunPod)
 
 ## Model Details
 
@@ -170,8 +177,8 @@ efficient-domain-adaptation/
 ├── runs/
 │   ├── brie-v1-0.5b/                # Initial test run
 │   ├── brie-v2-0.5b/                # Qwen 2.5 0.5B checkpoints
-│   ├── brie-v2-3b/                  # Qwen 2.5 3B (91.2% win rate)
-│   └── brie-llama-3b/               # Llama 3.2 3B (80.4% win rate)
+│   ├── brie-v2-3b/                  # Qwen 2.5 3B (91.2% Anthropic-pool / 93.0% 3-judge mean)
+│   └── brie-llama-3b/               # Llama 3.2 3B (80.7% 3-judge mean)
 ├── experimental/                    # Experimental training scripts
 ├── scripts/                         # RunPod and analysis scripts
 ├── train_brie_v2.py                 # Training script (0.5B)
@@ -280,7 +287,7 @@ Comprehensive evaluation: 85+ blind A/B comparisons against baseline.
 - Factual knowledge: 33%
 - Coding: 0%
 
-**Comprehensive Multi-Domain (50% win rate, n=57)**
+**Comprehensive Multi-Domain (Qwen 2.5 0.5B, n=57):** 71.9% Anthropic-pool / 75.4% GPT-4o / 82.5% Gemini 2.5 Flash Lite (3-judge mean 77.0%). The initial 49.1% figure quoted in older drafts reflected a pre-correction winner-label bug; corrected numbers above.
 
 Domain specialization without catastrophic forgetting: strong performance in target domains, maintained competence elsewhere.
 

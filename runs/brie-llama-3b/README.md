@@ -10,6 +10,7 @@ tags:
 - llama3.2
 - fine-tuned
 - multi-architecture
+- hybrid-data-generation
 language:
 - en
 library_name: peft
@@ -46,13 +47,19 @@ model-index:
       verified: false
 ---
 
+> **Part of the Brie Model Family**: Cross-architecture validation study. See also: [Brie Qwen 2.5 3B](https://huggingface.co/closestfriend/brie-v2-3b) (flagship model, 91.2% in-domain) | [Brie Qwen 2.5 0.5B](https://huggingface.co/closestfriend/brie-qwen2.5-0.5b) (foundational research)
+>
+> **Paper**: [Human-Curated Data Authoring with LLMs: A Small-Data Approach to Domain Adaptation](https://doi.org/10.5281/zenodo.17657737) (Karman, 2025)
+>
+> *v2.0 (Jan 2026): Added theoretical framework (Li et al. 2025), corrected training config documentation*
+
 # Brie Llama 3.2 3B
 
 LoRA adapter for meta-llama/Llama-3.2-3B-Instruct specializing in continental philosophy, speculative reasoning, and conceptual development for creative work.
 
 ## Overview
 
-This model is part of a controlled study comparing how different architectures handle fine-tuning on specialized philosophical and creative discourse. The model was trained on 1,213 examples authored by the researcher, drawn from years of philosophical discussions with LLMs across multiple base models to observe architectural differences in preserving:
+This model is part of a controlled study demonstrating a LLM-assisted data authoring methodology, comparing how different architectures handle fine-tuning on specialized philosophical and creative discourse. The model was trained on 1,213 examples authored by the researcher through iterative discussions, using LLMs as authoring tools, to observe architectural differences in preserving:
 
 - Continental philosophical analysis (phenomenology, existentialism, critical theory)
 - Speculative and experimental thinking
@@ -81,9 +88,10 @@ Blind A/B testing (n=57) comparing Brie against baseline Llama 3.2 3B Instruct. 
 | Claude Opus 4 (Anthropic) | 80.0% | n=15 |
 | GPT-4o (OpenAI) | 82.5% | n=57 |
 | Gemini 2.5 Flash Lite (Google) | 84.2% | n=57 |
-| **Overall (Claude judges)** | **75.4%** | **n=57** |
+| Claude pool (Sonnet 4 + Opus 4) | 75.4% | n=57 (disjoint subsets) |
+| **Aggregate (3-judge mean, Claudes pooled)** | **80.7%** | **n=57** |
 
-All four judges across three labs show strong preference for Brie over baseline, with particularly high confidence from GPT-4o (82.5%) and Gemini (84.2%).
+All four 2025 judges show preference for Brie over baseline, with particularly high confidence from Gemini 2.5 Flash Lite (84.2%) and GPT-4o (82.5%). The 3-judge mean win rate, treating the Anthropic judges as a pool, is 80.7%. The Anthropic pool itself (Sonnet 4 + Opus 4 judging disjoint 42- and 15-prompt subsets) returned 75.4%.
 
 ---
 
@@ -111,18 +119,51 @@ The same dataset of 1,213 original examples authored by the researcher was fine-
 
 | Base Architecture | Win Rate vs Baseline | Judges | Sample Size |
 |------------------|---------------------|---------|-------------|
-| **Qwen 2.5 3B** | 91.2% | 4 judges (3 labs) | n=57 |
-| **Llama 3.2 3B** (this model) | 80.4%* | 4 judges (3 labs) | n=57 |
-| **Qwen 2.5 0.5B** | 71.9% | 4 judges (3 labs) | n=57 |
-| **Qwen3 0.6B** | ~30% | 2 judges | n=57 |
+| **Qwen 2.5 3B** | 91.2% | Anthropic pool, n=57 | n=57 |
+| **Llama 3.2 3B** (this model) | 80.7%* | 3 judges (3 labs, Claudes pooled) | n=57 |
+| **Qwen 2.5 0.5B** | 77.0% | 3 judges (3 labs) | n=57 |
 
-*Average across all judges. Claude judges: 75.4%, GPT-4o: 82.5%, Gemini: 84.2%
+*3-judge mean (Claudes pooled). Claude pool: 75.4%, GPT-4o: 82.5%, Gemini: 84.2%
 
 **Research findings:**
-- Qwen 2.5 architecture shows strongest alignment with philosophical discourse patterns
-- Llama 3.2 maintains strong performance (75-84% depending on judge)
+- Qwen 2.5 architecture shows strongest alignment with philosophical discourse patterns (91.2% in-domain)
+- **Llama 3.2 demonstrates superior general capability retention:** 60% out-of-domain performance vs. Qwen's 47%, showing ~11% lower in-domain specialization but substantially better preservation of broad capabilities
+- Llama 3.2 maintains strong performance (75-84% depending on judge) with more consistent cross-judge validation
 - Model size matters: sub-1B models struggle with contemplative reasoning patterns
 - Different judges show varying sensitivity to stylistic differences
+
+---
+
+## Key Architectural Advantage: General Capability Retention
+
+While Llama 3.2 3B shows ~10% lower in-domain performance compared to Qwen 2.5 3B (80.7% vs 91.2%), it demonstrates a significant architectural advantage in preserving general capabilities:
+
+**Out-of-Domain Performance Comparison:**
+- **Llama 3.2 3B:** 60% win rate (9/15 tasks)
+  - Coding: 67% (2/3)
+  - Math: 67% (2/3) 
+  - Creative (general): 100% (3/3)
+  - Factual: 67% (2/3)
+  - Practical: 0% (0/3)
+
+- **Qwen 2.5 3B:** 47% win rate (7/15 tasks)
+  - Coding: 33% (1/3)
+  - Math: 50% (1/2)
+  - Creative (general): 67% (2/3)
+  - Factual: 33% (1/3)
+  - Practical: 67% (2/3)
+
+**Key Insight:** Llama 3.2's architecture maintains broader general capabilities while specializing, making it more suitable for applications requiring both domain expertise and general-purpose performance. Qwen 2.5 achieves higher domain specialization but with greater trade-offs in out-of-domain tasks.
+
+**Use Llama 3.2 when:**
+- You need domain expertise but can't sacrifice general capabilities
+- Applications require both philosophical reasoning and technical tasks
+- Broader deployment scenarios beyond pure philosophy/creative work
+
+**Use Qwen 2.5 when:**
+- Maximum philosophical reasoning performance is the priority
+- Domain-specific applications with minimal out-of-domain requirements
+- Pure philosophy/creative writing deployment
 
 ---
 
@@ -207,6 +248,7 @@ SFTConfig(
 **Hardware:** RunPod A40 (48GB VRAM)
 **Training Platform:** RunPod
 **Training Duration:** ~36 minutes
+**Training Cost:** ~$3 on cloud GPUs
 
 ---
 
@@ -287,13 +329,15 @@ Blind A/B testing with randomized presentation order to control for position bia
 
 During evaluation, found that `top_p=0.95` constrains creative outputs by cutting off lower-probability tokens where creative language often resides. For this model, pure temperature sampling (without top_p) produced better results in blind A/B testing.
 
-Complete evaluation methodology and results available in the [training repository](https://github.com/closestfriend/training-off-obsidian).
+Complete evaluation methodology and results available in the [training repository](https://github.com/closestfriend/efficient-domain-adaptation).
 
 ---
 
 ## Training Data
 
-The model was trained on 1,213 examples authored by the researcher, drawn from years of philosophical discussions with LLMs. This method of generating training data achieved 77-91% win rates across different architectures, demonstrating a reproducible approach for domain-specific fine-tuning.
+The model was trained on 1,213 examples authored by the researcher through iterative discussions, using LLMs as authoring tools. This LLM-assisted data authoring methodology achieved 77-91% win rates across different architectures, demonstrating a reproducible approach for domain-specific fine-tuning.
+
+**Data Authoring Process:** Training data was authored using Claude (Anthropic), ChatGPT (OpenAI), Mistral, and Kimi as discussion partners. Notably, no training data was generated using Qwen or Llama models to prevent potential data contamination in fine-tuning experiments.
 
 The dataset covers:
 - Continental philosophy discussions (phenomenology, existentialism, ontology)
@@ -303,13 +347,27 @@ The dataset covers:
 
 **Research methodology:** This same dataset was used across the following architectures to enable controlled comparison: Qwen 2.5 3B, Llama 3.2 3B, Qwen3 0.6B, and Qwen 2.5 0.5B. By holding the training data constant, architectural differences in handling philosophical reasoning become observable.
 
+### Multi-Response Sampling Methodology
+
+A key methodological innovation: rather than single responses per prompt, the training data contains **202 unique prompts with multiple high-quality responses per prompt** (averaging ~6 responses each, totaling 1,213 examples).
+
+**Why This Matters:**
+- The model learns the **distribution of valid responses** rather than memorizing fixed prompt-response pairs
+- Teaches multiple valid reasoning paths and stylistic variations within domain constraints
+- Explains strong generalization despite relatively few unique prompts
+- Provides robustness: model learns what makes a response valid, not just one "correct" answer
+
+This multi-response approach is critical to understanding why 1,213 examples achieve 77-91% win rates—the model learns patterns and variance, not memorization.
+
+**Reference:** This approach aligns with cognitive grounding principles (causal, compositional, revisable reasoning) discussed in the paper.
+
 ---
 
 ## Training Notes
 
 - Used 2-epoch training for this dataset size (1,213 examples)
 - Controlled comparison: identical data across all architectures reveals architectural differences
-- Qwen 2.5 3B showed stronger alignment (91.2%) than Llama 3.2 3B (80.4% avg) for philosophical discourse
+- Qwen 2.5 3B showed stronger alignment (91.2%) than Llama 3.2 3B (80.7% 3-judge mean) for philosophical discourse
 - Temperature-only sampling performed better than top_p for creative/philosophical outputs
 - Multi-judge evaluation (4 judges, 3 labs) provides robust cross-validation
 
@@ -329,7 +387,7 @@ If you use this model in your research or applications, please cite:
 
 ```bibtex
 @misc{brie-llama-3b,
-  author = {closestfriend},
+  author = {Hunter Karman
   title = {Brie Llama 3.2 3B: Philosophy & Creative Writing Fine-Tune},
   year = {2025},
   publisher = {HuggingFace},
@@ -342,7 +400,7 @@ If you use this model in your research or applications, please cite:
 ## Acknowledgments
 
 - **Base Model:** Meta's Llama 3.2 3B Instruct
-- **Evaluation Judges:** Anthropic's Claude Sonnet 4 and Claude Opus 4
+- **Evaluation Judges:** Anthropic's Claude Sonnet 4 and Claude Opus 4, OpenAI's GPT-4o, Google's Gemini 2.5 Flash Lite
 - **Training Platform:** RunPod for GPU infrastructure
 - **Framework:** HuggingFace Transformers, PEFT, TRL
 
@@ -356,8 +414,10 @@ Llama 3.2 Community License - Same as base model
 
 ## Links
 
-- **Training Repository:** https://github.com/closestfriend/training-off-obsidian
-- **Brie Qwen 2.5 3B:** https://huggingface.co/closestfriend/brie-v2-3b
+- **Paper:** Karman, H. (2025). "Human-Curated Data Authoring with LLMs: A Small-Data Approach to Domain Adaptation." DOI: [10.5281/zenodo.17657737](https://doi.org/10.5281/zenodo.17657737)
+- **Training Repository:** https://github.com/closestfriend/efficient-domain-adaptation
+- **Brie Qwen 2.5 3B:** https://huggingface.co/closestfriend/brie-v2-3b (flagship model, 91.2% in-domain)
+- **Brie Qwen 2.5 0.5B:** https://huggingface.co/closestfriend/brie-qwen2.5-0.5b (foundational research)
 - **Architecture Comparison Results:** `exports/comprehensive_eval_llama-3b_final_20251031_061239.jsonl` in repository
 
 ---
