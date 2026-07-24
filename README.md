@@ -318,8 +318,28 @@ The dataset covers:
 
 This same dataset was used across multiple architectures (Qwen 2.5 3B, Llama 3.2 3B, Qwen 2.5 0.5B) to test how this training methodology transfers between different base models.
 
+## Related work
+
+- **Brie models on Hugging Face:** [huggingface.co/closestfriend](https://huggingface.co/closestfriend) — the LoRA-adapted model family this methodology produced (Qwen 2.5 0.5B/3B/7B, Llama 3.2 3B, Qwen3 0.6B)
+- Research continues in a private repository (`brie-domain-adaptation`); this repo is the canonical public record of the methodology and results.
+
+## Citation
+
+If you use this methodology or dataset, please cite:
+
+```bibtex
+@misc{karman2026dataauthoring,
+  author    = {Karman, Hunter},
+  title     = {Human-Curated Data Authoring with {LLMs}: A Small-Data Approach to Domain Adaptation},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.17657737},
+  url       = {https://doi.org/10.5281/zenodo.17657737}
+}
+```
+
 ## License
 
-Model weights and training code for personal/research use.
-
-Base model (Qwen 2.5 0.5B Instruct) license: Apache 2.0
+- **Code:** [MIT](LICENSE)
+- **Paper and dataset:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (per the [Zenodo record](https://doi.org/10.5281/zenodo.17657737))
+- **Base model** (Qwen 2.5 0.5B Instruct): Apache 2.0
