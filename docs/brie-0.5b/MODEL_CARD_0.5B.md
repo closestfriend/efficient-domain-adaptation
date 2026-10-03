@@ -11,7 +11,6 @@ tags:
 - continental-philosophy
 - creative-writing
 - fine-tuned
-- hybrid-data-generation
 datasets:
 - custom
 metrics:
@@ -19,29 +18,20 @@ metrics:
 library_name: peft
 ---
 
-
-> **Part of the Brie Model Family**: This is the foundational model in our architecture comparison study. See also: [Brie Qwen 2.5 3B](https://huggingface.co/closestfriend/brie-v2-3b) | [Brie Llama 3.2 3B](https://huggingface.co/closestfriend/brie-llama-3b)
->
-> **Paper**: [Human-Curated Data Authoring with LLMs: A Small-Data Approach to Domain Adaptation](https://doi.org/10.5281/zenodo.17657737) (Karman, 2025)
->
-> *v2.0 (Jan 2026): Added theoretical framework (Li et al. 2025), corrected training config documentation*
 # Brie Qwen 2.5 0.5B
 
 LoRA adapter for Qwen/Qwen2.5-0.5B-Instruct specializing in continental philosophy, speculative reasoning, and conceptual development for creative work.
 
-Part of a controlled study demonstrating a LLM-assisted data authoring methodology, where the researcher authored 1,213 training examples through iterative discussions, using LLMs as authoring tools. Achieves 77% win rate on in-domain tasks (n=13), 71.9–82.5% on comprehensive multi-domain prompts across three judges (n=57; 3-judge mean 77.0%), and 40% on out-of-domain tasks (n=15).
+Trained on 1,153 examples authored from years of philosophical discussions with LLMs. Achieves 77% win rate on in-domain tasks, 40% on out-of-domain tasks.
 
 ## Model Details
 
 - Base Model: Qwen/Qwen2.5-0.5B-Instruct (618M parameters)
 - Training Method: LoRA (Low-Rank Adaptation)
-- Training Data: 1,213 examples authored by the researcher through iterative discussions, using LLMs as authoring tools
+- Training Data: 1,153 examples authored from philosophical discussions with LLMs
 - Training Duration: 2 epochs (290 steps, ~5 hours on Apple M4 MacBook)
-- Training Cost: Negligible (consumer hardware)
 - Adapter Size: 4.1 MB
 - License: Apache 2.0
-- **Training**: October 2025
-- **Evaluation**: October 2025
 
 ### LoRA Configuration
 
@@ -64,12 +54,7 @@ Blind A/B testing (85+ comparisons) using Claude Opus 4 and Claude 3.7 Sonnet as
 |-----------|---------|----------|----------------|
 | **Philosophy/Creative (In-Domain)** | 13 | **77%** | Exceptional domain expertise |
 | **Coding/Math/Practical (Out-of-Domain)** | 15 | **40%** | Maintained competitiveness |
-| **Comprehensive Multi-Domain (Anthropic pool: Sonnet 3.5 + Opus 4)** | 57 | **71.9%** | Historic single-number headline |
-| Comprehensive (GPT-4o, full n=57) | 57 | 75.4% | Cross-lab agreement |
-| Comprehensive (Gemini 2.5 Flash Lite, full n=57) | 57 | 82.5% | Highest single judge |
-| **3-judge mean (Claude pool, GPT-4o, Gemini)** | 57 | **77.0%** | Aggregate across judges |
-
-*Note: 71.9% is the Anthropic-pool number on n=57 (Sonnet 3.5 + Opus 4 on disjoint subsets); the full 3-judge mean (including GPT-4o and Gemini 2.5 Flash Lite, both of which judged all 57 prompts) is 77.0%. Cross-lab pairwise agreement between GPT-4o and Gemini 2.5 Flash Lite is 93.0% (53/57). The dedicated in-domain subset (77%, n=13) shows stronger performance on philosophy/creative tasks specifically.*
+| **Comprehensive Multi-Domain** | 57 | **50%** | Overall parity with baseline |
 
 ### Domain Performance
 
@@ -106,27 +91,10 @@ Domain-specific fine-tuning with LoRA successfully specializes without losing ge
 
 ### Small Dataset Success
 
-**1,213 examples authored through LLM-assisted methodology sufficient for domain expertise:**
+**1,153 examples authored from LLM discussions sufficient for domain expertise:**
 - Quality > quantity for domain-specific fine-tuning
-- LLM-assisted data authoring enables domain experts to capture specialized reasoning patterns
 - LoRA prevents overfitting on small datasets
 - Careful curation more important than scale
-
-**Data Authoring Process:** Training data was authored using Claude (Anthropic), ChatGPT (OpenAI), Mistral, and Kimi as discussion partners. Notably, no training data was generated using Qwen or Llama models to prevent potential data contamination in fine-tuning experiments.
-
-### Multi-Response Sampling Methodology
-
-A key methodological innovation: rather than single responses per prompt, the training data contains **202 unique prompts with multiple high-quality responses per prompt** (averaging ~6 responses each, totaling 1,213 examples).
-
-**Why This Matters:**
-- The model learns the **distribution of valid responses** rather than memorizing fixed prompt-response pairs
-- Teaches multiple valid reasoning paths and stylistic variations within domain constraints
-- Explains strong generalization despite relatively few unique prompts
-- Provides robustness: model learns what makes a response valid, not just one "correct" answer
-
-This multi-response approach is critical to understanding why 1,213 examples achieve 77% in-domain performance—the model learns patterns and variance, not memorization.
-
-**Reference:** This approach aligns with cognitive grounding principles (causal, compositional, revisable reasoning) discussed in the paper.
 
 ## Use Cases
 
@@ -256,40 +224,29 @@ If you use this model in your research or applications, please cite:
 
 ```bibtex
 @misc{brie-2025,
-  author = {Hunter Karman
-  title = {Brie: Domain-Specific Fine-Tuning with LLM-Assisted Data Authoring},
+  author = {nshk},
+  title = {Brie: Domain-Specific Fine-Tuning with Small Datasets},
   year = {2025},
   publisher = {HuggingFace},
   howpublished = {\url{https://huggingface.co/closestfriend/brie-qwen2.5-0.5b}},
-  note = {77% in-domain performance with 1,213 examples authored through LLM-assisted methodology}
+  note = {77% in-domain performance with 1,153 examples authored from philosophical discussions with LLMs}
 }
 ```
 
 ## Acknowledgments
 
 - **Base Model:** Qwen Team for Qwen 2.5 0.5B Instruct
-- **Evaluation Judges:** Anthropic's Claude Opus 4 and Claude 3.7 Sonnet, OpenAI's GPT-4o, Google's Gemini 2.5 Flash Lite
 - **Training Framework:** HuggingFace PEFT & TRL libraries
+- **Evaluation:** Anthropic Claude models (Opus 4, Sonnet 3.7) as judges
 
 ## Model Card Authors
 
-Created by Hunter Noah Shokrian Karman
+Created by [nshk]
 
 ## Model Card Contact
 
-For questions or feedback: hnshokrian@gmail.com
-
-## Links
-
-**Brie Model Family:**
-- [Brie Qwen 2.5 0.5B](https://huggingface.co/closestfriend/brie-qwen2.5-0.5b) - Foundational model (this model)
-- - [Brie Qwen 2.5 3B](https://huggingface.co/closestfriend/brie-v2-3b) - Scaling study
-  - - [Brie Llama 3.2 3B](https://huggingface.co/closestfriend/brie-llama-3b) - Cross-architecture study
-
-    - **Paper:** Karman, H. (2025). "Human-Curated Data Authoring with LLMs: A Small-Data Approach to Domain Adaptation." DOI: [10.5281/zenodo.17657737](https://doi.org/10.5281/zenodo.17657737)
-   
-  - **Code Repository:** https://github.com/closestfriend/efficient-domain-adaptation
+For questions or feedback: [hnshokrian@gmail.com]
 
 ---
 
-**Full evaluation details and training code:** [github.com/closestfriend/efficient-domain-adaptation](https://github.com/closestfriend/efficient-domain-adaptation)
+**Full evaluation details and training code:** [github.com/closestfriend]

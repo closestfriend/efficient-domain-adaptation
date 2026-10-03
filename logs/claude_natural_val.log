@@ -1,0 +1,27 @@
+📂 Loading data from: data/sft.val.jsonl
+📊 Loaded 60 examples
+
+🚀 Starting processing with Claude Sonnet 4.5...
+💡 Using natural, exploratory Gemini style (Style B+)
+🎯 Optimized for LLM-as-a-judge + cross-domain generalization
+
+Processing examples:   0%|          | 0/60 [00:00<?, ?it/s]Processing examples:   2%|▏         | 1/60 [00:24<24:32, 24.95s/it]Processing examples:   3%|▎         | 2/60 [00:54<26:45, 27.68s/it]Processing examples:   5%|▌         | 3/60 [01:31<30:23, 31.99s/it]Processing examples:   7%|▋         | 4/60 [01:55<26:45, 28.68s/it]Processing examples:   8%|▊         | 5/60 [02:25<26:44, 29.17s/it]Processing examples:  10%|█         | 6/60 [02:48<24:21, 27.07s/it]Processing examples:  12%|█▏        | 7/60 [03:03<20:23, 23.09s/it]Processing examples:  13%|█▎        | 8/60 [03:21<18:41, 21.58s/it]Processing examples:  15%|█▌        | 9/60 [03:45<19:04, 22.43s/it]Processing examples:  17%|█▋        | 10/60 [04:17<21:06, 25.33s/it]Processing examples:  18%|█▊        | 11/60 [04:42<20:37, 25.26s/it]Processing examples:  20%|██        | 12/60 [05:10<20:47, 25.98s/it]Processing examples:  22%|██▏       | 13/60 [05:35<20:02, 25.58s/it]Processing examples:  23%|██▎       | 14/60 [06:07<21:17, 27.78s/it]Processing examples:  25%|██▌       | 15/60 [06:28<19:13, 25.62s/it]Processing examples:  27%|██▋       | 16/60 [06:56<19:23, 26.45s/it]Processing examples:  28%|██▊       | 17/60 [07:24<19:15, 26.87s/it]Processing examples:  30%|███       | 18/60 [07:47<18:01, 25.74s/it]Processing examples:  32%|███▏      | 19/60 [08:18<18:36, 27.24s/it]Processing examples:  33%|███▎      | 20/60 [08:43<17:46, 26.67s/it]Processing examples:  35%|███▌      | 21/60 [09:10<17:21, 26.71s/it]Processing examples:  37%|███▋      | 22/60 [09:41<17:45, 28.04s/it]Processing examples:  38%|███▊      | 23/60 [10:12<17:49, 28.90s/it]Processing examples:  40%|████      | 24/60 [10:31<15:26, 25.74s/it]Processing examples:  42%|████▏     | 25/60 [10:44<12:47, 21.93s/it]Processing examples:  43%|████▎     | 26/60 [11:07<12:36, 22.24s/it]Processing examples:  45%|████▌     | 27/60 [11:26<11:46, 21.40s/it]Processing examples:  47%|████▋     | 28/60 [12:03<13:52, 26.03s/it]Processing examples:  48%|████▊     | 29/60 [12:29<13:28, 26.08s/it]Processing examples:  50%|█████     | 30/60 [12:48<11:56, 23.90s/it]Processing examples:  52%|█████▏    | 31/60 [13:21<12:49, 26.54s/it]Processing examples:  53%|█████▎    | 32/60 [13:40<11:19, 24.27s/it]Processing examples:  55%|█████▌    | 33/60 [14:02<10:39, 23.69s/it]Processing examples:  57%|█████▋    | 34/60 [14:22<09:44, 22.50s/it]Processing examples:  58%|█████▊    | 35/60 [14:54<10:39, 25.57s/it]Processing examples:  60%|██████    | 36/60 [15:17<09:52, 24.69s/it]Processing examples:  62%|██████▏   | 37/60 [15:59<11:23, 29.72s/it]Processing examples:  63%|██████▎   | 38/60 [16:16<09:34, 26.11s/it]Processing examples:  65%|██████▌   | 39/60 [16:39<08:44, 24.98s/it]Processing examples:  67%|██████▋   | 40/60 [17:02<08:12, 24.65s/it]Processing examples:  68%|██████▊   | 41/60 [17:22<07:21, 23.22s/it]Processing examples:  70%|███████   | 42/60 [17:55<07:49, 26.09s/it]Processing examples:  72%|███████▏  | 43/60 [18:16<06:56, 24.51s/it]Processing examples:  73%|███████▎  | 44/60 [18:46<06:58, 26.13s/it]Processing examples:  75%|███████▌  | 45/60 [19:03<05:51, 23.43s/it]Processing examples:  77%|███████▋  | 46/60 [19:44<06:43, 28.86s/it]Processing examples:  78%|███████▊  | 47/60 [20:12<06:11, 28.57s/it]Processing examples:  80%|████████  | 48/60 [20:38<05:32, 27.75s/it]Processing examples:  82%|████████▏ | 49/60 [21:13<05:28, 29.90s/it]Processing examples:  83%|████████▎ | 50/60 [21:37<04:42, 28.22s/it]Processing examples:  85%|████████▌ | 51/60 [22:09<04:23, 29.24s/it]Processing examples:  87%|████████▋ | 52/60 [22:59<04:43, 35.48s/it]Processing examples:  88%|████████▊ | 53/60 [23:20<03:37, 31.09s/it]Processing examples:  90%|█████████ | 54/60 [23:55<03:14, 32.40s/it]Processing examples:  92%|█████████▏| 55/60 [24:30<02:45, 33.18s/it]Processing examples:  93%|█████████▎| 56/60 [26:07<03:28, 52.17s/it]Processing examples:  95%|█████████▌| 57/60 [26:37<02:16, 45.57s/it]Processing examples:  97%|█████████▋| 58/60 [27:00<01:17, 38.64s/it]Processing examples:  98%|█████████▊| 59/60 [27:33<00:37, 37.15s/it]Processing examples: 100%|██████████| 60/60 [28:17<00:00, 39.04s/it]Processing examples: 100%|██████████| 60/60 [28:17<00:00, 28.29s/it]
+
+💾 Checkpoint saved: data/sft_with_reasoning_natural.val_checkpoint_50.jsonl
+💰 Running cost: $1.30
+
+💾 Saving final output to: data/sft_with_reasoning_natural.val.jsonl
+
+============================================================
+✅ PROCESSING COMPLETE
+============================================================
+  Model:              Claude Sonnet 4.5 (Natural Style)
+  Input examples:     60
+  Output examples:    60
+  Failed examples:    0
+  Avg tokens/example: 1412
+  Total tokens:       84,707
+  Total cost:         $1.67
+  Output saved to:    data/sft_with_reasoning_natural.val.jsonl
+============================================================
+

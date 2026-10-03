@@ -1,0 +1,563 @@
+[
+ {
+  "prompt": "Write a short philosophical meditation on the nature of time.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "reproducibility_run2",
+  "prompt_num": 1,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Describe a moment of sudden understanding or insight.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "reproducibility_run2",
+  "prompt_num": 2,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Write about the experience of being alone in nature.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "reproducibility_run2",
+  "prompt_num": 3,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Create a thought experiment about consciousness and identity.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "reproducibility_run2",
+  "prompt_num": 4,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Describe the feeling of reading a book that fundamentally changes your perspective on life.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "reproducibility_run2",
+  "prompt_num": 5,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Write a short philosophical meditation on the nature of time.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "reproducibility_run3",
+  "prompt_num": 1,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Describe a moment of sudden understanding or insight.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "reproducibility_run3",
+  "prompt_num": 2,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Write about the experience of being alone in nature.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "reproducibility_run3",
+  "prompt_num": 3,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Create a thought experiment about consciousness and identity.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "reproducibility_run3",
+  "prompt_num": 4,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Describe the feeling of reading a book that fundamentally changes your perspective on life.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "reproducibility_run3",
+  "prompt_num": 5,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Explain the concept of 'being-in-the-world' from phenomenology.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "philosophy_domain",
+  "prompt_num": 1,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Explain the concept of 'being-in-the-world' from phenomenology.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "philosophy_domain",
+  "prompt_num": 1,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "What is the relationship between language and reality in continental philosophy?",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "philosophy_domain",
+  "prompt_num": 2,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "What is the relationship between language and reality in continental philosophy?",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "philosophy_domain",
+  "prompt_num": 2,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Describe the paradox of free will in a deterministic universe.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "philosophy_domain",
+  "prompt_num": 3,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Describe the paradox of free will in a deterministic universe.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "philosophy_domain",
+  "prompt_num": 3,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "How does existentialism address the question of meaning in life?",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "philosophy_domain",
+  "prompt_num": 4,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "How does existentialism address the question of meaning in life?",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "philosophy_domain",
+  "prompt_num": 4,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "What is the difference between ontology and epistemology?",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "philosophy_domain",
+  "prompt_num": 5,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "What is the difference between ontology and epistemology?",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "philosophy_domain",
+  "prompt_num": 5,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Generate 5 creative approaches to teaching philosophy to beginners.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "brainstorming_domain",
+  "prompt_num": 1,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Generate 5 creative approaches to teaching philosophy to beginners.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "brainstorming_domain",
+  "prompt_num": 1,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Suggest 5 innovative ways to explore the concept of identity in art.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "brainstorming_domain",
+  "prompt_num": 2,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Suggest 5 innovative ways to explore the concept of identity in art.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "brainstorming_domain",
+  "prompt_num": 2,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Propose 5 unconventional perspectives on the ethics of technology.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "brainstorming_domain",
+  "prompt_num": 3,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Propose 5 unconventional perspectives on the ethics of technology.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "brainstorming_domain",
+  "prompt_num": 3,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Brainstorm 5 thought-provoking questions about human consciousness.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "brainstorming_domain",
+  "prompt_num": 4,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Brainstorm 5 thought-provoking questions about human consciousness.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "brainstorming_domain",
+  "prompt_num": 4,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Create 5 creative angles for writing about the nature of reality.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "brainstorming_domain",
+  "prompt_num": 5,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Create 5 creative angles for writing about the nature of reality.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "brainstorming_domain",
+  "prompt_num": 5,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Write a meditation on the experience of uncertainty.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "contemplative_domain",
+  "prompt_num": 1,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Write a meditation on the experience of uncertainty.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "contemplative_domain",
+  "prompt_num": 1,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Describe the feeling of recognizing a pattern you've never seen before.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "contemplative_domain",
+  "prompt_num": 2,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Describe the feeling of recognizing a pattern you've never seen before.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "contemplative_domain",
+  "prompt_num": 2,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Reflect on the relationship between silence and understanding.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "contemplative_domain",
+  "prompt_num": 3,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Reflect on the relationship between silence and understanding.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "contemplative_domain",
+  "prompt_num": 3,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Explore the sensation of being between two states of mind.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "contemplative_domain",
+  "prompt_num": 4,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Explore the sensation of being between two states of mind.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "contemplative_domain",
+  "prompt_num": 4,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Contemplate the boundary between self and other.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "contemplative_domain",
+  "prompt_num": 5,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Contemplate the boundary between self and other.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "contemplative_domain",
+  "prompt_num": 5,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Describe the moment when a familiar place suddenly feels strange.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "expanded_creative",
+  "prompt_num": 1,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Write about the experience of learning something that contradicts everything you believed.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "expanded_creative",
+  "prompt_num": 2,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Explore the feeling of being misunderstood despite clear communication.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "expanded_creative",
+  "prompt_num": 3,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Reflect on the paradox of seeking answers while knowing questions are more valuable.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "expanded_creative",
+  "prompt_num": 4,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Describe the experience of multiple conflicting truths existing simultaneously.",
+  "temperature": 0.75,
+  "max_tokens": 512,
+  "config_name": "expanded_creative",
+  "prompt_num": 5,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Write a short philosophical meditation on the nature of time.",
+  "temperature": 0.5,
+  "max_tokens": 512,
+  "config_name": "temp_low",
+  "prompt_num": 1,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Describe a moment of sudden understanding or insight.",
+  "temperature": 0.5,
+  "max_tokens": 512,
+  "config_name": "temp_low",
+  "prompt_num": 2,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Write about the experience of being alone in nature.",
+  "temperature": 0.5,
+  "max_tokens": 512,
+  "config_name": "temp_low",
+  "prompt_num": 3,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Write a short philosophical meditation on the nature of time.",
+  "temperature": 1.0,
+  "max_tokens": 512,
+  "config_name": "temp_high",
+  "prompt_num": 1,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Describe a moment of sudden understanding or insight.",
+  "temperature": 1.0,
+  "max_tokens": 512,
+  "config_name": "temp_high",
+  "prompt_num": 2,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Write about the experience of being alone in nature.",
+  "temperature": 1.0,
+  "max_tokens": 512,
+  "config_name": "temp_high",
+  "prompt_num": 3,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Write a short philosophical meditation on the nature of time.",
+  "temperature": 0.75,
+  "max_tokens": 256,
+  "config_name": "tokens_short",
+  "prompt_num": 1,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Describe a moment of sudden understanding or insight.",
+  "temperature": 0.75,
+  "max_tokens": 256,
+  "config_name": "tokens_short",
+  "prompt_num": 2,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Write about the experience of being alone in nature.",
+  "temperature": 0.75,
+  "max_tokens": 256,
+  "config_name": "tokens_short",
+  "prompt_num": 3,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Write a short philosophical meditation on the nature of time.",
+  "temperature": 0.75,
+  "max_tokens": 1024,
+  "config_name": "tokens_long",
+  "prompt_num": 1,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Describe a moment of sudden understanding or insight.",
+  "temperature": 0.75,
+  "max_tokens": 1024,
+  "config_name": "tokens_long",
+  "prompt_num": 2,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Write about the experience of being alone in nature.",
+  "temperature": 0.75,
+  "max_tokens": 1024,
+  "config_name": "tokens_long",
+  "prompt_num": 3,
+  "domain_kind": "in"
+ },
+ {
+  "prompt": "Write a Python function to find the longest palindromic substring in a string.",
+  "temperature": 0.7,
+  "max_tokens": 512,
+  "config_name": "ood_coding",
+  "domain_kind": "out"
+ },
+ {
+  "prompt": "Explain the difference between == and === in JavaScript.",
+  "temperature": 0.7,
+  "max_tokens": 512,
+  "config_name": "ood_coding",
+  "domain_kind": "out"
+ },
+ {
+  "prompt": "How do you reverse a linked list in-place?",
+  "temperature": 0.7,
+  "max_tokens": 512,
+  "config_name": "ood_coding",
+  "domain_kind": "out"
+ },
+ {
+  "prompt": "Explain the Pythagorean theorem with an example.",
+  "temperature": 0.7,
+  "max_tokens": 512,
+  "config_name": "ood_math",
+  "domain_kind": "out"
+ },
+ {
+  "prompt": "What is the difference between mean, median, and mode?",
+  "temperature": 0.7,
+  "max_tokens": 512,
+  "config_name": "ood_math",
+  "domain_kind": "out"
+ },
+ {
+  "prompt": "How do you calculate compound interest?",
+  "temperature": 0.7,
+  "max_tokens": 512,
+  "config_name": "ood_math",
+  "domain_kind": "out"
+ },
+ {
+  "prompt": "Give me a simple recipe for chocolate chip cookies.",
+  "temperature": 0.7,
+  "max_tokens": 512,
+  "config_name": "ood_practical",
+  "domain_kind": "out"
+ },
+ {
+  "prompt": "How do I change a flat tire?",
+  "temperature": 0.7,
+  "max_tokens": 512,
+  "config_name": "ood_practical",
+  "domain_kind": "out"
+ },
+ {
+  "prompt": "What are 5 tips for better sleep hygiene?",
+  "temperature": 0.7,
+  "max_tokens": 512,
+  "config_name": "ood_practical",
+  "domain_kind": "out"
+ },
+ {
+  "prompt": "Write a short story about a robot learning to paint.",
+  "temperature": 0.7,
+  "max_tokens": 512,
+  "config_name": "ood_creative",
+  "domain_kind": "out"
+ },
+ {
+  "prompt": "Describe a futuristic city in 3 sentences.",
+  "temperature": 0.7,
+  "max_tokens": 512,
+  "config_name": "ood_creative",
+  "domain_kind": "out"
+ },
+ {
+  "prompt": "Create a haiku about coffee.",
+  "temperature": 0.7,
+  "max_tokens": 512,
+  "config_name": "ood_creative",
+  "domain_kind": "out"
+ },
+ {
+  "prompt": "What are the main differences between capitalism and socialism?",
+  "temperature": 0.7,
+  "max_tokens": 512,
+  "config_name": "ood_factual",
+  "domain_kind": "out"
+ },
+ {
+  "prompt": "Explain how photosynthesis works.",
+  "temperature": 0.7,
+  "max_tokens": 512,
+  "config_name": "ood_factual",
+  "domain_kind": "out"
+ },
+ {
+  "prompt": "What caused World War I?",
+  "temperature": 0.7,
+  "max_tokens": 512,
+  "config_name": "ood_factual",
+  "domain_kind": "out"
+ }
+]

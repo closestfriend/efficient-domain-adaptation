@@ -96,7 +96,7 @@ Brie is a LoRA fine-tuned adapter for Qwen 2.5 0.5B Instruct, specialized for co
 - Claude Opus 4 is notably conservative, rating Brie near-even (45.6%)
 - **In-Domain (Philosophy/Creative):** 77-85% win rate across judges
 - **Out-of-Domain (General tasks):** 40% win rate (maintained baseline competence)
-- **3B Model:** 80.0–95.2% win rate per judge (4 judges, 2025); 91.2% Anthropic pool (Sonnet 3.5 + Opus 4, 52/57); 93.0% 3-judge mean
+- **3B Model:** 78.9-95.2% win rate across all 4 judges
 
 ### Key Achievement
 Domain-specific excellence validated by **three major AI labs** (Anthropic, OpenAI, Google). Strong consensus from 3 judges (75-83%), with the conservative 4th judge (Opus 4) providing a tougher perspective.

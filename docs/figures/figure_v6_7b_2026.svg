@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="600.0" y="46" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#172033">Qwen 2.5 7B — 2026 judge models</text>
+<text x="600.0" y="77" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#526079">Per-model ties-in Brie preference; n=57 assigned prompts each</text>
+<line x1="120" y1="540.0" x2="1120" y2="540.0" stroke="#d9deea" stroke-width="1"/>
+<text x="102" y="545.0" text-anchor="end" font-family="Arial, sans-serif" font-size="15" fill="#526079">0%</text>
+<line x1="120" y1="454.0" x2="1120" y2="454.0" stroke="#d9deea" stroke-width="1"/>
+<text x="102" y="459.0" text-anchor="end" font-family="Arial, sans-serif" font-size="15" fill="#526079">20%</text>
+<line x1="120" y1="368.0" x2="1120" y2="368.0" stroke="#d9deea" stroke-width="1"/>
+<text x="102" y="373.0" text-anchor="end" font-family="Arial, sans-serif" font-size="15" fill="#526079">40%</text>
+<line x1="120" y1="282.0" x2="1120" y2="282.0" stroke="#d9deea" stroke-width="1"/>
+<text x="102" y="287.0" text-anchor="end" font-family="Arial, sans-serif" font-size="15" fill="#526079">60%</text>
+<line x1="120" y1="196.0" x2="1120" y2="196.0" stroke="#d9deea" stroke-width="1"/>
+<text x="102" y="201.0" text-anchor="end" font-family="Arial, sans-serif" font-size="15" fill="#526079">80%</text>
+<line x1="120" y1="110.0" x2="1120" y2="110.0" stroke="#d9deea" stroke-width="1"/>
+<text x="102" y="115.0" text-anchor="end" font-family="Arial, sans-serif" font-size="15" fill="#526079">100%</text>
+<line x1="120" y1="110" x2="120" y2="540" stroke="#526079" stroke-width="1.5"/>
+<rect x="203.0" y="162.9" width="84.0" height="377.1" rx="4" fill="#3858a8"/>
+<text x="245.0" y="152.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#172033">87.7%</text>
+<text x="245.0" y="570" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#25314a">Haiku 4.5</text>
+<rect x="453.0" y="193.0" width="84.0" height="347.0" rx="4" fill="#3858a8"/>
+<text x="495.0" y="183.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#172033">80.7%</text>
+<text x="495.0" y="570" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#25314a">Sonnet 4.5</text>
+<rect x="703.0" y="177.9" width="84.0" height="362.1" rx="4" fill="#3858a8"/>
+<text x="745.0" y="167.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#172033">84.2%</text>
+<text x="745.0" y="570" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#25314a">GPT-5</text>
+<rect x="953.0" y="155.1" width="84.0" height="384.9" rx="4" fill="#3858a8"/>
+<text x="995.0" y="145.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#172033">89.5%</text>
+<text x="995.0" y="570" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#25314a">Gemini 3.1</text>
+<line x1="120" y1="172.4" x2="1120" y2="172.4" stroke="#c23a46" stroke-width="3" stroke-dasharray="10 8"/>
+<text x="1115" y="163.4" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#c23a46">primary mean 85.5%</text>
+<text x="120" y="640" font-family="Arial, sans-serif" font-size="14" fill="#526079">Decisive-verdict sensitivity: 86.3%. GPT-5 has two ties; other judge models have none.</text>
+</svg>

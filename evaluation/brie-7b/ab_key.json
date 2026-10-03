@@ -1,0 +1,50 @@
+{
+  "waiting": {
+    "A": "base",
+    "B": "brie"
+  },
+  "withdrawal": {
+    "A": "base",
+    "B": "brie"
+  },
+  "dusk-self": {
+    "A": "base",
+    "B": "brie"
+  },
+  "boredom": {
+    "A": "brie",
+    "B": "base"
+  },
+  "shadow": {
+    "A": "brie",
+    "B": "base"
+  },
+  "solitude": {
+    "A": "brie",
+    "B": "base"
+  },
+  "nostalgia": {
+    "A": "base",
+    "B": "brie"
+  },
+  "the-face": {
+    "A": "base",
+    "B": "brie"
+  },
+  "silence": {
+    "A": "brie",
+    "B": "base"
+  },
+  "naming": {
+    "A": "brie",
+    "B": "base"
+  },
+  "last-museum": {
+    "A": "brie",
+    "B": "base"
+  },
+  "repetition": {
+    "A": "base",
+    "B": "brie"
+  }
+}

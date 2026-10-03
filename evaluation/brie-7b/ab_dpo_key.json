@@ -1,0 +1,42 @@
+{
+  "seen-watched": {
+    "A": "sft",
+    "B": "dpo"
+  },
+  "forgetting": {
+    "A": "sft",
+    "B": "dpo"
+  },
+  "sound-silence": {
+    "A": "dpo",
+    "B": "sft"
+  },
+  "threshold": {
+    "A": "dpo",
+    "B": "sft"
+  },
+  "cartographer": {
+    "A": "sft",
+    "B": "dpo"
+  },
+  "false-home": {
+    "A": "sft",
+    "B": "dpo"
+  },
+  "unsent-letter": {
+    "A": "dpo",
+    "B": "sft"
+  },
+  "self-verb": {
+    "A": "dpo",
+    "B": "sft"
+  },
+  "clockmaker": {
+    "A": "dpo",
+    "B": "sft"
+  },
+  "stillness": {
+    "A": "dpo",
+    "B": "sft"
+  }
+}

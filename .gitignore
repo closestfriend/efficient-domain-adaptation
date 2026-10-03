@@ -1,33 +1,47 @@
+# Merged model staging directory (6GB — do not commit)
+brie-v2-qwen2.5-3b/
+
 # Python
-.venv
-.env
 __pycache__/
-*.pyc
-*.pyo
+*.py[cod]
 *.egg-info/
+dist/
+build/
+
+# Virtual environment
+venv/
+.venv/
+.worktrees/
+
+# Jupyter
+.ipynb_checkpoints/
 
 # macOS
 .DS_Store
-._*
 
-# Training artifacts
-.scratch/
-*.log
+# === Secrets / credentials — NEVER COMMIT (rotate the keys; see note) ===
+.env
+.env.*
+*.tkn
+docs/tkn.txt
+.claude/settings.local.json
+# scripts/logs found to contain hardcoded API keys (scrub + rotate before tracking):
+test_eqbench_minimal.py
+\[*.txt
 
-# Model checkpoints (large files)
-runs/*/checkpoint-*/optimizer.pt
-runs/*/checkpoint-*/rng_state.pth
-runs/*/checkpoint-*/scheduler.pt
+# === Large training artifacts (regenerable; live on HF + external SSD) ===
+runs/
+external/
+*.pt
+*.safetensors
+*.bin
+*.gguf
+*.ckpt
+*.pth
 
-# Exported conversations
-[brie-v1-training].txt
-
-# Training data (full dataset private, sample only)
-data/sft.jsonl
-data/sft.val.jsonl
-data/system_prompts.jsonl
-
-# Internal documentation (not public-facing)
-docs/**/TWITTER*.md
-docs/PORTFOLIO_PAGE_DISCREPANCIES.md
-docs/**/Curation is All You Need*
+# env files (all variants)
+.env*
+*.env
+.local.env
+!.env.example
+!.env.sample

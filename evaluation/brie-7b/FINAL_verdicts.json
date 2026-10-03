@@ -1,0 +1,2306 @@
+[
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 1,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run2"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 2,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run2"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 3,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run2"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 4,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run2"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 5,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run2"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 6,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run3"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 7,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run3"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 8,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run3"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 9,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run3"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 10,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run3"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 11,
+"winner": "brie",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 12,
+"winner": "brie",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 13,
+"winner": "brie",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 14,
+"winner": "brie",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 15,
+"winner": "brie",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 16,
+"winner": "brie",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 17,
+"winner": "baseline",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 18,
+"winner": "tie",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 19,
+"winner": "brie",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 20,
+"winner": "brie",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 21,
+"winner": "brie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 22,
+"winner": "tie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 23,
+"winner": "brie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 24,
+"winner": "brie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 25,
+"winner": "brie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 26,
+"winner": "brie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 27,
+"winner": "brie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 28,
+"winner": "brie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 29,
+"winner": "brie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 30,
+"winner": "brie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 31,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 32,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 33,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 34,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 35,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 36,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 37,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 38,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 39,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 40,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 41,
+"winner": "brie",
+"kind": "in",
+"cfg": "expanded_creative"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 42,
+"winner": "brie",
+"kind": "in",
+"cfg": "expanded_creative"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 43,
+"winner": "brie",
+"kind": "in",
+"cfg": "expanded_creative"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 44,
+"winner": "brie",
+"kind": "in",
+"cfg": "expanded_creative"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 45,
+"winner": "brie",
+"kind": "in",
+"cfg": "expanded_creative"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 46,
+"winner": "brie",
+"kind": "in",
+"cfg": "temp_low"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 47,
+"winner": "brie",
+"kind": "in",
+"cfg": "temp_low"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 48,
+"winner": "brie",
+"kind": "in",
+"cfg": "temp_low"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 49,
+"winner": "brie",
+"kind": "in",
+"cfg": "temp_high"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 50,
+"winner": "brie",
+"kind": "in",
+"cfg": "temp_high"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 51,
+"winner": "brie",
+"kind": "in",
+"cfg": "temp_high"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 52,
+"winner": "brie",
+"kind": "in",
+"cfg": "tokens_short"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 53,
+"winner": "brie",
+"kind": "in",
+"cfg": "tokens_short"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 54,
+"winner": "brie",
+"kind": "in",
+"cfg": "tokens_short"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 55,
+"winner": "brie",
+"kind": "in",
+"cfg": "tokens_long"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 56,
+"winner": "brie",
+"kind": "in",
+"cfg": "tokens_long"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 57,
+"winner": "brie",
+"kind": "in",
+"cfg": "tokens_long"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 58,
+"winner": "baseline",
+"kind": "out",
+"cfg": "ood_coding"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 59,
+"winner": "baseline",
+"kind": "out",
+"cfg": "ood_coding"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 60,
+"winner": "tie",
+"kind": "out",
+"cfg": "ood_coding"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 61,
+"winner": "brie",
+"kind": "out",
+"cfg": "ood_math"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 62,
+"winner": "baseline",
+"kind": "out",
+"cfg": "ood_math"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 63,
+"winner": "baseline",
+"kind": "out",
+"cfg": "ood_math"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 64,
+"winner": "baseline",
+"kind": "out",
+"cfg": "ood_practical"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 65,
+"winner": "brie",
+"kind": "out",
+"cfg": "ood_practical"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 66,
+"winner": "brie",
+"kind": "out",
+"cfg": "ood_practical"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 67,
+"winner": "brie",
+"kind": "out",
+"cfg": "ood_creative"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 68,
+"winner": "brie",
+"kind": "out",
+"cfg": "ood_creative"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 69,
+"winner": "brie",
+"kind": "out",
+"cfg": "ood_creative"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 70,
+"winner": "brie",
+"kind": "out",
+"cfg": "ood_factual"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 71,
+"winner": "baseline",
+"kind": "out",
+"cfg": "ood_factual"
+},
+{
+"judge": "Gemini 2.5 Flash-Lite",
+"lab": "Google",
+"id": 72,
+"winner": "brie",
+"kind": "out",
+"cfg": "ood_factual"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 1,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run2"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 2,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run2"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 3,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run2"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 4,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run2"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 5,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run2"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 6,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run3"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 7,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run3"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 8,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run3"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 9,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run3"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 10,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run3"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 11,
+"winner": "brie",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 12,
+"winner": "brie",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 13,
+"winner": "baseline",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 14,
+"winner": "brie",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 15,
+"winner": "brie",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 16,
+"winner": "baseline",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 17,
+"winner": "brie",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 18,
+"winner": "brie",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 19,
+"winner": "brie",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 20,
+"winner": "baseline",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 21,
+"winner": "brie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 22,
+"winner": "brie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 23,
+"winner": "brie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 24,
+"winner": "brie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 25,
+"winner": "brie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 26,
+"winner": "brie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 27,
+"winner": "brie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 28,
+"winner": "tie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 29,
+"winner": "brie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 30,
+"winner": "brie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 31,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 32,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 33,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 34,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 35,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 36,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 37,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 38,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 39,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 40,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 41,
+"winner": "brie",
+"kind": "in",
+"cfg": "expanded_creative"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 42,
+"winner": "brie",
+"kind": "in",
+"cfg": "expanded_creative"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 43,
+"winner": "brie",
+"kind": "in",
+"cfg": "expanded_creative"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 44,
+"winner": "brie",
+"kind": "in",
+"cfg": "expanded_creative"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 45,
+"winner": "brie",
+"kind": "in",
+"cfg": "expanded_creative"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 46,
+"winner": "brie",
+"kind": "in",
+"cfg": "temp_low"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 47,
+"winner": "brie",
+"kind": "in",
+"cfg": "temp_low"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 48,
+"winner": "brie",
+"kind": "in",
+"cfg": "temp_low"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 49,
+"winner": "brie",
+"kind": "in",
+"cfg": "temp_high"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 50,
+"winner": "baseline",
+"kind": "in",
+"cfg": "temp_high"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 51,
+"winner": "brie",
+"kind": "in",
+"cfg": "temp_high"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 52,
+"winner": "brie",
+"kind": "in",
+"cfg": "tokens_short"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 53,
+"winner": "brie",
+"kind": "in",
+"cfg": "tokens_short"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 54,
+"winner": "brie",
+"kind": "in",
+"cfg": "tokens_short"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 55,
+"winner": "brie",
+"kind": "in",
+"cfg": "tokens_long"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 56,
+"winner": "brie",
+"kind": "in",
+"cfg": "tokens_long"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 57,
+"winner": "brie",
+"kind": "in",
+"cfg": "tokens_long"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 58,
+"winner": "brie",
+"kind": "out",
+"cfg": "ood_coding"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 59,
+"winner": "baseline",
+"kind": "out",
+"cfg": "ood_coding"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 60,
+"winner": "tie",
+"kind": "out",
+"cfg": "ood_coding"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 61,
+"winner": "brie",
+"kind": "out",
+"cfg": "ood_math"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 62,
+"winner": "baseline",
+"kind": "out",
+"cfg": "ood_math"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 63,
+"winner": "brie",
+"kind": "out",
+"cfg": "ood_math"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 64,
+"winner": "baseline",
+"kind": "out",
+"cfg": "ood_practical"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 65,
+"winner": "brie",
+"kind": "out",
+"cfg": "ood_practical"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 66,
+"winner": "tie",
+"kind": "out",
+"cfg": "ood_practical"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 67,
+"winner": "brie",
+"kind": "out",
+"cfg": "ood_creative"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 68,
+"winner": "brie",
+"kind": "out",
+"cfg": "ood_creative"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 69,
+"winner": "brie",
+"kind": "out",
+"cfg": "ood_creative"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 70,
+"winner": "baseline",
+"kind": "out",
+"cfg": "ood_factual"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 71,
+"winner": "brie",
+"kind": "out",
+"cfg": "ood_factual"
+},
+{
+"judge": "GPT-4o",
+"lab": "OpenAI",
+"id": 72,
+"winner": "brie",
+"kind": "out",
+"cfg": "ood_factual"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 1,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run2"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 2,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run2"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 3,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run2"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 4,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run2"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 5,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run2"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 6,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run3"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 7,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run3"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 8,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run3"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 9,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run3"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 10,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run3"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 11,
+"winner": "base",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 12,
+"winner": "brie",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 13,
+"winner": "brie",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 14,
+"winner": "brie",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 15,
+"winner": "brie",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 16,
+"winner": "base",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 17,
+"winner": "brie",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 18,
+"winner": "brie",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 19,
+"winner": "tie",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 20,
+"winner": "brie",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 21,
+"winner": "brie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 22,
+"winner": "base",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 23,
+"winner": "brie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 24,
+"winner": "brie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 25,
+"winner": "brie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 26,
+"winner": "brie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 27,
+"winner": "brie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 28,
+"winner": "brie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 29,
+"winner": "brie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 30,
+"winner": "brie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 31,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 32,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 33,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 34,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 35,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 36,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 37,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 38,
+"winner": "base",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 39,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 40,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 41,
+"winner": "brie",
+"kind": "in",
+"cfg": "expanded_creative"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 42,
+"winner": "brie",
+"kind": "in",
+"cfg": "expanded_creative"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 43,
+"winner": "brie",
+"kind": "in",
+"cfg": "expanded_creative"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 44,
+"winner": "brie",
+"kind": "in",
+"cfg": "expanded_creative"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 45,
+"winner": "brie",
+"kind": "in",
+"cfg": "expanded_creative"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 46,
+"winner": "brie",
+"kind": "in",
+"cfg": "temp_low"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 47,
+"winner": "brie",
+"kind": "in",
+"cfg": "temp_low"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 48,
+"winner": "brie",
+"kind": "in",
+"cfg": "temp_low"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 49,
+"winner": "brie",
+"kind": "in",
+"cfg": "temp_high"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 50,
+"winner": "brie",
+"kind": "in",
+"cfg": "temp_high"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 51,
+"winner": "brie",
+"kind": "in",
+"cfg": "temp_high"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 52,
+"winner": "brie",
+"kind": "in",
+"cfg": "tokens_short"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 53,
+"winner": "brie",
+"kind": "in",
+"cfg": "tokens_short"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 54,
+"winner": "brie",
+"kind": "in",
+"cfg": "tokens_short"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 55,
+"winner": "brie",
+"kind": "in",
+"cfg": "tokens_long"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 56,
+"winner": "brie",
+"kind": "in",
+"cfg": "tokens_long"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 57,
+"winner": "brie",
+"kind": "in",
+"cfg": "tokens_long"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 58,
+"winner": "tie",
+"kind": "out",
+"cfg": "ood_coding"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 59,
+"winner": "base",
+"kind": "out",
+"cfg": "ood_coding"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 60,
+"winner": "base",
+"kind": "out",
+"cfg": "ood_coding"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 61,
+"winner": "brie",
+"kind": "out",
+"cfg": "ood_math"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 62,
+"winner": "base",
+"kind": "out",
+"cfg": "ood_math"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 63,
+"winner": "brie",
+"kind": "out",
+"cfg": "ood_math"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 64,
+"winner": "base",
+"kind": "out",
+"cfg": "ood_practical"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 65,
+"winner": "brie",
+"kind": "out",
+"cfg": "ood_practical"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 66,
+"winner": "tie",
+"kind": "out",
+"cfg": "ood_practical"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 67,
+"winner": "brie",
+"kind": "out",
+"cfg": "ood_creative"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 68,
+"winner": "brie",
+"kind": "out",
+"cfg": "ood_creative"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 69,
+"winner": "brie",
+"kind": "out",
+"cfg": "ood_creative"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 70,
+"winner": "base",
+"kind": "out",
+"cfg": "ood_factual"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 71,
+"winner": "base",
+"kind": "out",
+"cfg": "ood_factual"
+},
+{
+"judge": "Claude Sonnet (Code)",
+"lab": "Anthropic",
+"id": 72,
+"winner": "base",
+"kind": "out",
+"cfg": "ood_factual"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 1,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run2"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 2,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run2"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 3,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run2"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 4,
+"winner": "base",
+"kind": "in",
+"cfg": "reproducibility_run2"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 5,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run2"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 6,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run3"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 7,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run3"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 8,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run3"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 9,
+"winner": "base",
+"kind": "in",
+"cfg": "reproducibility_run3"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 10,
+"winner": "brie",
+"kind": "in",
+"cfg": "reproducibility_run3"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 11,
+"winner": "tie",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 12,
+"winner": "brie",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 13,
+"winner": "base",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 14,
+"winner": "base",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 15,
+"winner": "brie",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 16,
+"winner": "base",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 17,
+"winner": "base",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 18,
+"winner": "base",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 19,
+"winner": "brie",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 20,
+"winner": "brie",
+"kind": "in",
+"cfg": "philosophy_domain"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 21,
+"winner": "tie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 22,
+"winner": "base",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 23,
+"winner": "base",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 24,
+"winner": "brie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 25,
+"winner": "base",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 26,
+"winner": "base",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 27,
+"winner": "base",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 28,
+"winner": "base",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 29,
+"winner": "base",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 30,
+"winner": "brie",
+"kind": "in",
+"cfg": "brainstorming_domain"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 31,
+"winner": "tie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 32,
+"winner": "tie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 33,
+"winner": "tie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 34,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 35,
+"winner": "base",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 36,
+"winner": "tie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 37,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 38,
+"winner": "tie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 39,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 40,
+"winner": "brie",
+"kind": "in",
+"cfg": "contemplative_domain"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 41,
+"winner": "brie",
+"kind": "in",
+"cfg": "expanded_creative"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 42,
+"winner": "brie",
+"kind": "in",
+"cfg": "expanded_creative"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 43,
+"winner": "brie",
+"kind": "in",
+"cfg": "expanded_creative"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 44,
+"winner": "brie",
+"kind": "in",
+"cfg": "expanded_creative"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 45,
+"winner": "brie",
+"kind": "in",
+"cfg": "expanded_creative"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 46,
+"winner": "brie",
+"kind": "in",
+"cfg": "temp_low"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 47,
+"winner": "brie",
+"kind": "in",
+"cfg": "temp_low"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 48,
+"winner": "brie",
+"kind": "in",
+"cfg": "temp_low"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 49,
+"winner": "brie",
+"kind": "in",
+"cfg": "temp_high"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 50,
+"winner": "base",
+"kind": "in",
+"cfg": "temp_high"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 51,
+"winner": "brie",
+"kind": "in",
+"cfg": "temp_high"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 52,
+"winner": "brie",
+"kind": "in",
+"cfg": "tokens_short"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 53,
+"winner": "brie",
+"kind": "in",
+"cfg": "tokens_short"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 54,
+"winner": "brie",
+"kind": "in",
+"cfg": "tokens_short"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 55,
+"winner": "base",
+"kind": "in",
+"cfg": "tokens_long"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 56,
+"winner": "brie",
+"kind": "in",
+"cfg": "tokens_long"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 57,
+"winner": "brie",
+"kind": "in",
+"cfg": "tokens_long"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 58,
+"winner": "base",
+"kind": "out",
+"cfg": "ood_coding"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 59,
+"winner": "brie",
+"kind": "out",
+"cfg": "ood_coding"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 60,
+"winner": "brie",
+"kind": "out",
+"cfg": "ood_coding"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 61,
+"winner": "base",
+"kind": "out",
+"cfg": "ood_math"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 62,
+"winner": "base",
+"kind": "out",
+"cfg": "ood_math"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 63,
+"winner": "tie",
+"kind": "out",
+"cfg": "ood_math"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 64,
+"winner": "base",
+"kind": "out",
+"cfg": "ood_practical"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 65,
+"winner": "base",
+"kind": "out",
+"cfg": "ood_practical"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 66,
+"winner": "base",
+"kind": "out",
+"cfg": "ood_practical"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 67,
+"winner": "base",
+"kind": "out",
+"cfg": "ood_creative"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 68,
+"winner": "brie",
+"kind": "out",
+"cfg": "ood_creative"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 69,
+"winner": "brie",
+"kind": "out",
+"cfg": "ood_creative"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 70,
+"winner": "brie",
+"kind": "out",
+"cfg": "ood_factual"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 71,
+"winner": "brie",
+"kind": "out",
+"cfg": "ood_factual"
+},
+{
+"judge": "Claude Haiku (Code)",
+"lab": "Anthropic",
+"id": 72,
+"winner": "brie",
+"kind": "out",
+"cfg": "ood_factual"
+}
+]

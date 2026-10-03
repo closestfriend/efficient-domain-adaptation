@@ -1,10 +1,8 @@
 # Brie v2: Final Evaluation - Checkpoint-290 (Full Training)
 
-> **Historical note (2026-05):** This document is the original Oct 2025 evaluation report. The 71.9% headline below is the Anthropic-pool win rate (Sonnet 3.5 + Opus 4 judging disjoint subsets of 42+15 prompts on the n=57 comprehensive eval). Subsequent multi-judge evaluation added GPT-4o (75.4%) and Gemini 2.5 Flash Lite (82.5%), giving a 3-judge mean of 77.0%. See `MODEL_CARD_0.5B.md` for the current per-judge breakdown. The historical 71.9% number remains correct as quoted.
-
 ## Executive Summary
 
-After comprehensive testing with checkpoint-290 (full 2-epoch training), **Brie v2 demonstrates exceptional performance with 71.9% Anthropic-pool win rate** and **77% win rate on philosophy/creative tasks** while maintaining 40% competitiveness on out-of-domain tasks. This represents successful specialization without catastrophic forgetting.
+After comprehensive testing with checkpoint-290 (full 2-epoch training), **Brie v2 demonstrates exceptional performance with 71.9% overall win rate** and **77% win rate on philosophy/creative tasks** while maintaining 40% competitiveness on out-of-domain tasks. This represents successful specialization without catastrophic forgetting.
 
 **Critical Discovery:** The second epoch of training was essential - checkpoint-100 (1 epoch) showed ~0-20% performance, while checkpoint-290 (2 epochs) achieved 77% in-domain and 71.9% overall performance.
 

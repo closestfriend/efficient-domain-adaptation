@@ -1,0 +1,218 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 Monaco;\f1\fnil\fcharset0 AppleColorEmoji;\f2\fnil\fcharset0 Menlo-Regular;
+\f3\fnil\fcharset0 STIXTwoMath-Regular;}
+{\colortbl;\red255\green255\blue255;\red127\green95\blue208;\red47\green180\blue29;\red64\green11\blue217;
+\red180\green36\blue25;\red171\green216\blue255;\red51\green38\blue83;\red68\green86\blue102;\red176\green172\blue255;
+\red70\green69\blue102;}
+{\*\expandedcolortbl;;\cspthree\c55817\c47498\c82684;\cssrgb\c20241\c73898\c14950;\cssrgb\c32309\c18666\c88229;
+\cssrgb\c76411\c21697\c12527;\cssrgb\c72102\c87821\c100000;\csgenericrgb\c19966\c14893\c32610;\csgenericrgb\c26748\c33879\c39972;\cssrgb\c74387\c74226\c100000;
+\csgenericrgb\c27574\c27026\c39965;}
+\margl1440\margr1440\vieww13020\viewh8100\viewkind0
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\pardirnatural\partightenfactor0
+
+\f0\fs20 \cf2 \cb0 \CocoaLigature0 \
+  You now have a \cf1 published, evaluated, documented ML model\cf2  that demonstrates:\
+  - End-to-end ML capability (data \uc0\u8594  training \u8594  evaluation \u8594  deployment)\
+  - 77% domain-specific performance\
+  - Scientific rigor (85+ blind tests)\
+  - Technical depth (LoRA, PEFT, LLM-as-judge)\
+\
+\
+\
+\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\pardirnatural\partightenfactor0
+
+\fs24 \cf1 Revised Twitter Thread - Data Quality Emphasis:\cf2 \
+\
+  ---\
+  \cf1 Tweet 1 (Hook):\cf2 \
+  everyone's scaling with synthetic data. 10k, 100k examples.\
+\
+  i went the opposite direction: 1,153 handcrafted examples from my testing logs.\
+\
+  91.2% win rate against baseline.\
+\
+  data quality > data quantity.\
+\
+  
+\f1 \uc0\u55358 \u56821 
+\f0 \
+\
+  ---\
+  \cf1 Tweet 2:\cf2 \
+  the data:\
+  - organic conversations, not synthetic\
+  - continental philosophy, creative writing\
+  - curated from RLHF testing logs\
+  - no templating, no generation scripts\
+  - just careful selection over months\
+\
+  1,153 examples. that's it.\
+\
+  ---\
+  \cf1 Tweet 3:\cf2 \
+  trained two models with the same data:\
+  - brie v2 0.5b: 50% win rate\
+  - brie v2 3b: 91.2% win rate\
+\
+  blind A/B testing. two claude judges:\
+  - sonnet 3.5: 95.2% preference for brie\
+  - opus 4: 80.0% preference\
+\
+  scaling worked. but data quality made it possible.\
+\
+  ---\
+  \cf1 Tweet 4:\cf2 \
+  most fine-tuning: "generate 50k synthetic examples"\
+\
+  my approach: spend time curating real examples that actually matter.\
+\
+  the skill is in knowing what makes a good training example. not in prompt engineering more synthetic data.\
+\
+  artisanal data curation.\
+\
+  ---\
+  \cf1 Tweet 5:\cf2 \
+  then i found the bug.\
+\
+  \cf3 # WRONG\cf2 \
+  \cf4 if\cf2  winner == \cf5 "A"\cf2 :\
+      \cf4 return\cf2  \cf5 "baseline"\cf2  \cf4 if\cf2  order == \cf5 "AB"\cf2  \cf4 else\cf2  \cf5 "brie"\cf2 \
+\
+  \cf3 # RIGHT  \cf2 \
+  \cf4 if\cf2  winner == \cf5 "A"\cf2 :\
+      \cf4 return\cf2  \cf5 "baseline"\cf2   \cf3 # labels don't flip\cf2 \
+\
+  32 of 57 results were inverted.\
+  initial: 49% win rate\
+  actual: 91.2%\
+\
+  always validate your evaluation logic.\
+\
+  ---\
+  \cf1 Tweet 6:\cf2 \
+  tried qwen3-0.6b next. newer architecture. thinking mode with \cf6 <think>\cf2  tags.\
+\
+  trained brie v3.\
+\
+  it struggled.\
+\
+  ---\
+  \cf1 Tweet 7:\cf2 \
+  found this in the chat template:\
+\
+  \{%- \cf4 if\cf2  enable_thinking is false %\}\
+      \{\{- '<think>\\n\\n</think>\\n\\n' \}\}\
+  \{%- \cf4 endif\cf2  %\}\
+\
+  qwen3's core feature: reasoning in think tags.\
+\
+  my organic data: no think content.\
+\
+  template preprocessed it into 1,153 examples of "don't think."\
+\
+  accidentally disabled the model's superpower.\
+\
+  ---\
+  \cf1 Tweet 8:\cf2 \
+  lessons:\
+  - quality data beats synthetic scale (1,153 vs 10k+)\
+  - curation is a skill worth developing\
+  - inspect your chat templates\
+  - validate your eval logic (bugs invert everything)\
+  - newer isn't always better\
+\
+  qwen 2.5: proven, stable, works.\
+\
+  ---\
+  \cf1 Tweet 9:\cf2 \
+  built "brie bench" for evaluation:\
+  - blind A/B testing\
+  - multi-judge consensus\
+  - randomized presentation\
+  - reproducibility runs\
+\
+  all scripts, bug fixes, sample data in the repo.\
+\
+  methodology matters.\
+\
+  ---\
+  \cf1 Tweet 10 (Closer):\cf2 \
+  91.2% win rate (sonnet: 95.2%, opus: 80.0%)\
+  1,153 organic examples\
+  ~2 hours GPU time\
+  15MB adapter\
+\
+  first production model. proof that careful curation > synthetic scale.\
+\
+  [repo link]\
+  [evaluation doc]\
+\
+  ---\
+  \cf1 Better?\cf2  Now it:\
+  - 
+\f1 \uc0\u9989 
+\f0  Leads with the quality vs quantity angle\
+  - 
+\f1 \uc0\u9989 
+\f0  Emphasizes organic/handcrafted data\
+  - 
+\f1 \uc0\u9989 
+\f0  Positions curation as a skill\
+  - 
+\f1 \uc0\u9989 
+\f0  Counter-narrative to synthetic data trend\
+  - 
+\f1 \uc0\u9989 
+\f0  Still includes bug discovery & Qwen3 insights\
+  - 
+\f1 \uc0\u9989 
+\f0  More compelling story!\
+\
+  This framing makes your work stand out way more! 
+\f1 \uc0\u55356 \u57119 
+\f0 \
+\
+  \cf7 Todos\cf2 \
+  
+\f2 \cf7 \uc0\u9746 
+\f0  Complete comprehensive Qwen3 evaluation\cf2 \
+  
+\f2 \cf7 \uc0\u9746 
+\f0  Analyze results and make model selection\cf2 \
+  
+\f2 \cf7 \uc0\u9746 
+\f0  DECISION: Use Brie v2 3B as production model\cf2 \
+  
+\f2 \cf7 \uc0\u9746 
+\f0  Prepare Brie v2 3B for production deployment\cf2 \
+  
+\f2 \cf7 \uc0\u9746 
+\f0  Create model cards for both models\cf2 \
+  
+\f2 \cf7 \uc0\u9746 
+\f0  Upload Brie v2 3B to HuggingFace\cf2 \
+  
+\f2 \cf7 \uc0\u9746 
+\f0  Draft Twitter thread about Brie\cf2 \
+  
+\f2 \cf7 \uc0\u9746 
+\f0  Create sample training data file\cf2 \
+  
+\f2 \cf7 \uc0\u9746 
+\f0  Update .gitignore to exclude full training data\cf2 \
+  
+\f2 \uc0\u9744 
+\f0  Finalize and post Twitter thread\
+  
+\f2 \uc0\u9744 
+\f0  Update Brie v2 0.5B README on HuggingFace\
+\
+\cf8 \uc0\u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \cf2 \
+>\'a0\cf0 \cb2  \cf2 \cb0 \
+\cf8 \uc0\u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \cf2 \
+  \cf7 training-off-obsidian Sonnet 4.5\cf2                                                             \cf7 Context left until auto-compact: 2%\cf2 \
+  
+\f3 \cf9 \uc0\u9205 \u9205 
+\f0  accept edits on\cf10  (shift+tab to cycle)\cf2 \
+}

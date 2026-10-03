@@ -1,5 +1,10 @@
 # Brie Bench: LLM Evaluation Framework
 
+> **Status: superseded historical snapshot.** The harness description remains
+> useful, but its result examples and aggregate guidance predate the provenance
+> audit. Use `docs/PUBLIC_CLAIM_MAP.md` and
+> `docs/PUBLIC_CLAIM_LEDGER.md` for release-facing claims.
+
 **Version:** 1.0
 **Created:** October 2025
 **Purpose:** Comprehensive evaluation of fine-tuned language models using blind A/B testing with LLM judges
@@ -127,18 +132,15 @@ During Brie v2 3B evaluation, discovered critical bug in `parse_winner()` functi
 ## Example Results
 
 **Brie v2 3B Evaluation:**
-- Anthropic-pool win rate: 91.2% (52/57 comparisons; Sonnet 3.5 + Opus 4 on disjoint subsets)
-- Per judge: Sonnet 3.5 95.2% (n=42), Opus 4 80.0% (n=15), GPT-4o 93.0% (n=57), Gemini 2.5 Flash Lite 94.7% (n=57)
-- 3-judge mean (Claudes pooled, full n=57): 93.0%
+- Overall: 91.2% win rate (52/57 comparisons)
+- Judge: Sonnet 95.2%, Opus 80.0%
 - Best domains: Reproducibility (100%), Brainstorming (90%)
 - Weakest domain: Philosophy (70%)
 
 **Brie v2 0.5B Evaluation:**
-- Anthropic-pool win rate: 71.9% (41/57; first-pass file)
-- Per judge: GPT-4o 75.4% (n=57), Gemini 2.5 Flash Lite 82.5% (n=57)
-- 3-judge mean: 77.0%
-- In-domain (n=13): 77%
-- Out-of-domain (n=15): 40%
+- Overall: 50% win rate
+- In-domain: 77% win rate
+- Out-of-domain: 40% win rate
 
 ## Design Philosophy
 

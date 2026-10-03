@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧀 Brie Chat</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 900px;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 3px solid #f39c12;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 3px solid #d68910;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: #fef5e7;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(255, 234, 167, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(253, 203, 110, 0.3) 0%, transparent 50%);
+        }
+
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 15px;
+            line-height: 1.5;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.assistant .message-content {
+            background: white;
+            color: #2c3e50;
+            border: 2px solid #f39c12;
+            border-bottom-left-radius: 5px;
+        }
+
+        .controls {
+            background: #fff9e6;
+            padding: 15px 20px;
+            border-top: 2px solid #f39c12;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .control-group label {
+            font-size: 13px;
+            color: #7f8c8d;
+            font-weight: 600;
+        }
+
+        .control-group select,
+        .control-group input[type="number"] {
+            padding: 5px 10px;
+            border: 2px solid #f39c12;
+            border-radius: 8px;
+            background: white;
+            font-size: 13px;
+        }
+
+        .control-group input[type="number"] {
+            width: 70px;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+            padding: 20px;
+            background: white;
+            border-top: 2px solid #f39c12;
+        }
+
+        #user-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #f39c12;
+            border-radius: 15px;
+            font-size: 15px;
+            resize: none;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        #user-input:focus {
+            border-color: #e67e22;
+        }
+
+        #send-btn {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        #send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(243, 156, 18, 0.4);
+        }
+
+        #send-btn:active {
+            transform: translateY(0);
+        }
+
+        #send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .loading {
+            display: none;
+            padding: 12px 16px;
+            background: white;
+            border: 2px solid #f39c12;
+            border-radius: 15px;
+            max-width: 70px;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .loading-dots {
+            display: flex;
+            gap: 5px;
+        }
+
+        .loading-dots span {
+            width: 8px;
+            height: 8px;
+            background: #f39c12;
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+
+        .loading-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .loading-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        .clear-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .clear-btn:hover {
+            background: #c0392b;
+        }
+
+        /* Scrollbar styling */
+        .chat-messages::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: #fef5e7;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #f39c12;
+            border-radius: 4px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb:hover {
+            background: #e67e22;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧀 Brie Chat</h1>
+            <p>A cultured model for continental philosophy and contemplative writing</p>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+            <div class="message assistant">
+                <div class="message-content">
+                    Hello! I'm Brie, a model fine-tuned for philosophical discussions and creative writing.
+                    What would you like to explore today?
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="model-select">Model:</label>
+                <select id="model-select">
+                    <optgroup label="Fine-tuned Models">
+                        <option value="runs/brie-v2-3b" selected>Brie v2 3B (Qwen2.5)</option>
+                        <option value="runs/brie-llama-3b">Brie Llama 3B</option>
+                        <option value="runs/brie-v2-0.5b">Brie v2 0.5B</option>
+                        <option value="runs/brie-v3-qwen3-0.6b">Brie v3 0.6B</option>
+                        <option value="runs/brie-v1-0.5b">Brie v1 0.5B</option>
+                    </optgroup>
+                    <optgroup label="Baseline Models">
+                        <option value="Qwen/Qwen2.5-3B-Instruct">Qwen2.5 3B (Baseline)</option>
+                        <option value="meta-llama/Llama-3.2-3B-Instruct">Llama 3.2 3B (Baseline)</option>
+                    </optgroup>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="temperature">Temperature:</label>
+                <input type="number" id="temperature" min="0" max="2" step="0.05" value="0.75">
+            </div>
+            <div class="control-group">
+                <label for="max-tokens">Max Tokens:</label>
+                <input type="number" id="max-tokens" min="50" max="2048" step="50" value="512">
+            </div>
+            <button class="clear-btn" onclick="clearChat()">Clear Chat</button>
+        </div>
+
+        <div class="input-area">
+            <textarea
+                id="user-input"
+                placeholder="Type your message here..."
+                rows="2"
+                onkeydown="if(event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); sendMessage(); }"
+            ></textarea>
+            <button id="send-btn" onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <script>
+        let conversationHistory = [
+            {
+                role: "system",
+                content: "You are a helpful AI assistant."
+            }
+        ];
+
+        async function sendMessage() {
+            const input = document.getElementById('user-input');
+            const message = input.value.trim();
+
+            if (!message) return;
+
+            // Add user message to UI
+            addMessage(message, 'user');
+
+            // Add to conversation history
+            conversationHistory.push({
+                role: "user",
+                content: message
+            });
+
+            // Clear input
+            input.value = '';
+            input.style.height = 'auto';
+
+            // Show loading indicator
+            const loadingDiv = document.createElement('div');
+            loadingDiv.className = 'message assistant';
+            loadingDiv.innerHTML = `
+                <div class="loading active">
+                    <div class="loading-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            `;
+            document.getElementById('chat-messages').appendChild(loadingDiv);
+            scrollToBottom();
+
+            // Disable send button
+            const sendBtn = document.getElementById('send-btn');
+            sendBtn.disabled = true;
+
+            try {
+                const response = await fetch('/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        messages: conversationHistory,
+                        temperature: parseFloat(document.getElementById('temperature').value),
+                        max_tokens: parseInt(document.getElementById('max-tokens').value)
+                    })
+                });
+
+                const data = await response.json();
+
+                // Remove loading indicator
+                loadingDiv.remove();
+
+                if (data.success) {
+                    // Add assistant response to UI
+                    addMessage(data.response, 'assistant');
+
+                    // Add to conversation history
+                    conversationHistory.push({
+                        role: "assistant",
+                        content: data.response
+                    });
+                } else {
+                    addMessage(`Error: ${data.error}`, 'assistant');
+                }
+            } catch (error) {
+                loadingDiv.remove();
+                addMessage(`Error: ${error.message}`, 'assistant');
+            } finally {
+                sendBtn.disabled = false;
+                input.focus();
+            }
+        }
+
+        function addMessage(text, role) {
+            const messagesDiv = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${role}`;
+            messageDiv.innerHTML = `
+                <div class="message-content">${escapeHtml(text)}</div>
+            `;
+            messagesDiv.appendChild(messageDiv);
+            scrollToBottom();
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML.replace(/\n/g, '<br>');
+        }
+
+        function scrollToBottom() {
+            const messagesDiv = document.getElementById('chat-messages');
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function clearChat() {
+            conversationHistory = [
+                {
+                    role: "system",
+                    content: "You are a helpful AI assistant."
+                }
+            ];
+            document.getElementById('chat-messages').innerHTML = `
+                <div class="message assistant">
+                    <div class="message-content">
+                        Hello! I'm Brie, a model fine-tuned for philosophical discussions and creative writing.
+                        What would you like to explore today?
+                    </div>
+                </div>
+            `;
+        }
+
+        // Handle model switching
+        document.getElementById('model-select').addEventListener('change', async function(e) {
+            const modelPath = e.target.value;
+
+            try {
+                const response = await fetch('/switch_model', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ model_path: modelPath })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    addMessage(`Switched to model: ${modelPath}`, 'assistant');
+                } else {
+                    addMessage(`Error switching model: ${data.error}`, 'assistant');
+                }
+            } catch (error) {
+                addMessage(`Error switching model: ${error.message}`, 'assistant');
+            }
+        });
+
+        // Auto-resize textarea
+        document.getElementById('user-input').addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 150) + 'px';
+        });
+    </script>
+</body>
+</html>

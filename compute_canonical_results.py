@@ -1,293 +1,506 @@
 #!/usr/bin/env python3
+"""Generate Brie claim tables from explicitly adjudicated evaluation passes.
+
+Raw JSONLs and the model-specific provenance ledgers establish pass identity.
+This module encodes those decisions so stale copied metadata, invalid outputs,
+tie policy, and model-vs-lab weighting cannot silently change a headline.
 """
-Canonical results aggregator for Brie domain adaptation paper (v5).
 
-For each (model x judge x year) cell, we pin the *one* JSONL file to trust.
-Run this script to recompute the canonical tables from raw data.
+from __future__ import annotations
 
-Why this script exists:
-  - summarize_judge_results.py globs all *_judged_*.jsonl and double-counts
-    judges that have both an OpenRouter original and a direct-API rerun
-    (e.g. Haiku 4.5 has 78.9% from _011144 and 80.7% from _012005).
-  - compare_all_judges.py is hardcoded to 2025 judges only.
-  - merge_rerun_results.py *produced* the _FINAL files but doesn't aggregate.
-  - CLAUDE.md's numbers are partially mislabeled (e.g. 2025 Qwen 3B "GPT-4o
-    78.9%" is actually the pooled Sonnet+Opus file).
-
-Output: docs/CANONICAL_RESULTS.md
-"""
 import json
-import itertools
+import re
+from dataclasses import dataclass
 from pathlib import Path
-from collections import defaultdict
+
 
 ROOT = Path(__file__).parent
-EXPORTS = ROOT / "exports"
-OUT = ROOT / "docs" / "CANONICAL_RESULTS.md"
+CANONICAL_OUT = ROOT / "docs" / "CANONICAL_RESULTS.md"
+CLAIM_LEDGER_OUT = ROOT / "docs" / "PUBLIC_CLAIM_LEDGER.md"
+
+VALID_WINNERS = {"brie", "baseline", "tie"}
+NEITHER_PATTERN = re.compile(r"(?im)^Winner:\s*Neither\s*$")
 
 
-# ---------------------------------------------------------------------------
-# Canonical file pins. One file per (model, year, judge). Comment any choice
-# whose alternative might be tempting.
-# ---------------------------------------------------------------------------
-#
-# Notes on the Qwen 3B 2025 row:
-#   - The original Oct 2025 eval split Sonnet 3.5 (n=42) and Opus 4 (n=15)
-#     across disjoint prompts. Both verdicts live in ONE file (the "pooled"
-#     file below). We report both the pooled rate and the per-judge subset
-#     rates so v5 can decide which framing to publish.
-#   - There is no full-eval (n=57) file where Sonnet 3.5 judged all 57.
-#     The 95.2% per-judge rate is 40/42 = 95.24% on the partial subset only.
-#   - The Claude pool was judged TWICE: a first pass embedded in the
-#     original eval (`_CORRECTED.jsonl`) and an independent re-judging pass
-#     three days later (`_CORRECTED_judged_20251021_*.jsonl`). The two
-#     passes share the same model outputs but have entirely different
-#     judgment texts and presentation orders. Verdicts agree on 48/57
-#     items; on the 9 close calls position bias decides differently. The
-#     first pass gives 91.2% pooled (this paper's original headline); the
-#     second pass gives 78.9%. We pin the FIRST pass for v5 in keeping
-#     with the originally reported result, and document the variance in
-#     §4 as a finding about LLM-judge position-bias sensitivity.
-#
-# Notes on the 2026 row:
-#   - Haiku 4.5 has two judged files. The _012005 file is the merged FINAL
-#     (rerun fixes applied); _011144 is the raw OpenRouter pass.
-#   - Sonnet 4.5 has two judged files. The _FINAL file is the merged version
-#     (41/57 = 71.9%); the raw _012523 file has invalid responses left in
-#     (29/57 = 50.9%) and should not be used.
+@dataclass(frozen=True)
+class PassSpec:
+    model: str
+    year: int
+    judge: str
+    provider: str
+    label: str
+    file: str
+    recorded_model: str | None = None
+    domain: str | None = None
+    normalize_neither: bool = False
+    provenance: str = ""
 
-PINS = {
-    "qwen_3b": {
-        "label": "Qwen 2.5 3B",
-        "2025": {
-            # First-pass Sonnet 3.5 + Opus 4, embedded in the original eval.
-            # See header comment for why this is preferred over the Oct-21 re-judge.
-            "claude_pool": "comprehensive_eval_3b_final_20251018_175044_CORRECTED.jsonl",
-            "gpt_4o":       "comprehensive_eval_3b_final_20251018_175044_CORRECTED_judged_gpt_4o_20251021_182842.jsonl",
-            "gemini_2_5":   "comprehensive_eval_3b_final_20251018_175044_CORRECTED_judged_gemini_2_5_flash_lite_20251021_182943.jsonl",
-        },
-        "2026": {
-            "haiku_4_5":    "comprehensive_eval_3b_final_20251018_175044_CORRECTED_judged_anthropic_claude_haiku_4_5_20260124_012005.jsonl",
-            "sonnet_4_5":   "comprehensive_eval_3b_final_CORRECTED_judged_claude_sonnet_4_5_FINAL.jsonl",
-            "gpt_5":        "comprehensive_eval_3b_final_CORRECTED_judged_gpt_5_FINAL.jsonl",
-            "gemini_3_pro": "comprehensive_eval_3b_final_20251018_175044_CORRECTED_judged_google_gemini_3_pro_preview_20260212_130230.jsonl",
-        },
-    },
-    "llama_3b": {
-        "label": "Llama 3.2 3B",
-        "2025": {
-            # Sonnet 4 (NOT 3.5) + Opus 4 judgments embedded in the original
-            # eval, same disjoint-subset pattern as Qwen 3B. Several published
-            # artifacts (model card, paper) mislabel this as "Claude 3.5 Sonnet"
-            # — it's actually claude-sonnet-4-20250514. Numbers reproduce
-            # exactly: Sonnet 4 31/42 = 73.8%, Opus 4 12/15 = 80.0%.
-            "claude_pool": "comprehensive_eval_llama-3b_final_20251031_061239.jsonl",
-            "gpt_4o":     "comprehensive_eval_llama-3b_final_20251031_061239_judged_gpt_4o_20251031_002932.jsonl",
-            "gemini_2_5": "comprehensive_eval_llama-3b_final_20251031_061239_judged_gemini_2_5_flash_lite_20251031_003024.jsonl",
-        },
-        "2026": {
-            "haiku_4_5":    "comprehensive_eval_llama-3b_final_20251031_061239_judged_anthropic_claude_haiku_4_5_20251001_20260218_230641.jsonl",
-            "sonnet_4_5":   "comprehensive_eval_llama-3b_final_20251031_061239_judged_anthropic_claude_sonnet_4_5_20250929_20260218_231836.jsonl",
-            "gpt_5":        "comprehensive_eval_llama-3b_final_CORRECTED_judged_gpt_5_FINAL.jsonl",
-            "gemini_3_pro": "comprehensive_eval_llama-3b_final_20251031_061239_judged_google_gemini_3_pro_preview_20260219_012221.jsonl",
-        },
-    },
-    "qwen_0_5b": {
-        "label": "Qwen 2.5 0.5B",
-        "2025": {
-            # First-pass Sonnet 3.5 + Opus 4, embedded in the original eval.
-            # Position-bias variance is larger for 0.5B: first pass 71.9% pooled,
-            # second pass 45.6% (26-point gap) — see header comment.
-            "claude_pool": "comprehensive_eval_0.5b_final_20251016_220256_CORRECTED.jsonl",
-            "gpt_4o":       "comprehensive_eval_0.5b_final_20251016_220256_CORRECTED_judged_gpt_4o_20251021_181849.jsonl",
-            "gemini_2_5":   "comprehensive_eval_0.5b_final_20251016_220256_CORRECTED_judged_gemini_2_5_flash_lite_20251021_182548.jsonl",
-            # Gemini 2.0 Flash Exp judged this eval too but produced 17.5% — likely
-            # parsing or refusal issues; excluding from aggregate, listed in audit.
-        },
-        "2026": {},  # 0.5B was not re-judged in 2026.
-    },
+
+@dataclass(frozen=True)
+class PassResult:
+    spec: PassSpec
+    brie: int
+    baseline: int
+    tie: int
+    invalid: int
+    assigned: int
+
+    @property
+    def valid(self) -> int:
+        return self.assigned - self.invalid
+
+    @property
+    def decisive(self) -> int:
+        return self.brie + self.baseline
+
+    @property
+    def assigned_rate(self) -> float:
+        return self.brie / self.assigned * 100 if self.assigned else 0.0
+
+    @property
+    def valid_rate(self) -> float:
+        return self.brie / self.valid * 100 if self.valid else 0.0
+
+    @property
+    def decisive_rate(self) -> float:
+        return self.brie / self.decisive * 100 if self.decisive else 0.0
+
+
+@dataclass(frozen=True)
+class PanelSpec:
+    title: str
+    role: str
+    pass_groups: tuple[tuple[str, ...], ...]
+    metric: str
+    convention: str
+    coverage: str
+    note: str = ""
+
+
+@dataclass(frozen=True)
+class ClaimSummary:
+    spec: PanelSpec
+    rate: float
+    group_rates: tuple[float, ...]
+    input_labels: tuple[str, ...]
+
+
+PASSES: dict[str, PassSpec] = {
+    "qwen_0_5b_2025_original_pool": PassSpec(
+        "Qwen 2.5 0.5B", 2025, "Split Claude source", "Anthropic",
+        "Original split-Claude source",
+        "comprehensive_eval_0.5b_final_20251016_220256_CORRECTED.jsonl",
+        normalize_neither=True,
+        provenance="Historical Sonnet n=42 / Opus n=15 source",
+    ),
+    "qwen_0_5b_2025_sonnet_subset": PassSpec(
+        "Qwen 2.5 0.5B", 2025, "Claude 3.5 Sonnet", "Anthropic",
+        "Claude 3.5 Sonnet subset",
+        "comprehensive_eval_0.5b_final_20251016_220256_CORRECTED.jsonl",
+        recorded_model="claude-3-5-sonnet-20241022",
+        normalize_neither=True,
+        provenance="Disjoint n=42 subset in original source",
+    ),
+    "qwen_0_5b_2025_opus_full": PassSpec(
+        "Qwen 2.5 0.5B", 2025, "Claude Opus 4", "Anthropic",
+        "Claude Opus 4 full supplement",
+        "comprehensive_eval_0.5b_final_20251016_220256_CORRECTED_"
+        "judged_20251021_203643.jsonl",
+        provenance="Full n=57 supplement; copied judge_model metadata is stale",
+    ),
+    "qwen_0_5b_2025_gpt4o": PassSpec(
+        "Qwen 2.5 0.5B", 2025, "GPT-4o", "OpenAI", "GPT-4o full pass",
+        "comprehensive_eval_0.5b_final_20251016_220256_CORRECTED_"
+        "judged_gpt_4o_20251021_181849.jsonl",
+    ),
+    "qwen_0_5b_2025_gemini": PassSpec(
+        "Qwen 2.5 0.5B", 2025, "Gemini 2.5 Flash Lite", "Google",
+        "Gemini 2.5 Flash Lite full pass",
+        "comprehensive_eval_0.5b_final_20251016_220256_CORRECTED_"
+        "judged_gemini_2_5_flash_lite_20251021_182548.jsonl",
+    ),
+    "qwen_3b_2025_original_pool": PassSpec(
+        "Qwen 2.5 3B", 2025, "Split Claude source", "Anthropic",
+        "Original split-Claude source",
+        "comprehensive_eval_3b_final_20251018_175044_CORRECTED.jsonl",
+        provenance="Historical Sonnet n=42 / Opus n=15 source",
+    ),
+    "qwen_3b_2025_sonnet_subset": PassSpec(
+        "Qwen 2.5 3B", 2025, "Claude 3.5 Sonnet", "Anthropic",
+        "Claude 3.5 Sonnet subset",
+        "comprehensive_eval_3b_final_20251018_175044_CORRECTED.jsonl",
+        recorded_model="claude-3-5-sonnet-20241022",
+        provenance="Disjoint n=42 subset in original source",
+    ),
+    "qwen_3b_2025_opus_full": PassSpec(
+        "Qwen 2.5 3B", 2025, "Claude Opus 4", "Anthropic",
+        "Claude Opus 4 full supplement",
+        "comprehensive_eval_3b_final_20251018_175044_CORRECTED_"
+        "judged_20251021_203743.jsonl",
+        provenance="Full n=57 supplement; copied judge_model metadata is stale",
+    ),
+    "qwen_3b_2025_gpt4o": PassSpec(
+        "Qwen 2.5 3B", 2025, "GPT-4o", "OpenAI", "GPT-4o full pass",
+        "comprehensive_eval_3b_final_20251018_175044_CORRECTED_"
+        "judged_gpt_4o_20251021_182842.jsonl",
+    ),
+    "qwen_3b_2025_gemini": PassSpec(
+        "Qwen 2.5 3B", 2025, "Gemini 2.5 Flash Lite", "Google",
+        "Gemini 2.5 Flash Lite full pass",
+        "comprehensive_eval_3b_final_20251018_175044_CORRECTED_"
+        "judged_gemini_2_5_flash_lite_20251021_182943.jsonl",
+    ),
+    "qwen_3b_2026_haiku": PassSpec(
+        "Qwen 2.5 3B", 2026, "Claude Haiku 4.5", "Anthropic", "Claude Haiku 4.5",
+        "comprehensive_eval_3b_final_20251018_175044_CORRECTED_"
+        "judged_anthropic_claude_haiku_4_5_20260124_012005.jsonl",
+    ),
+    "qwen_3b_2026_sonnet": PassSpec(
+        "Qwen 2.5 3B", 2026, "Claude Sonnet 4.5", "Anthropic", "Claude Sonnet 4.5",
+        "comprehensive_eval_3b_final_CORRECTED_judged_claude_sonnet_4_5_FINAL.jsonl",
+    ),
+    "qwen_3b_2026_gpt5": PassSpec(
+        "Qwen 2.5 3B", 2026, "GPT-5", "OpenAI", "GPT-5",
+        "comprehensive_eval_3b_final_CORRECTED_judged_gpt_5_FINAL.jsonl",
+    ),
+    "qwen_3b_2026_gemini": PassSpec(
+        "Qwen 2.5 3B", 2026, "Gemini 3 Pro", "Google", "Gemini 3 Pro",
+        "comprehensive_eval_3b_final_20251018_175044_CORRECTED_"
+        "judged_google_gemini_3_pro_preview_20260212_130230.jsonl",
+    ),
+    "llama_3b_2025_original_pool": PassSpec(
+        "Llama 3.2 3B", 2025, "Split Claude source", "Anthropic",
+        "Original split-Claude source",
+        "comprehensive_eval_llama-3b_final_20251031_061239.jsonl",
+        provenance="Sonnet n=42 / Opus n=15 disjoint subsets",
+    ),
+    "llama_3b_2025_sonnet_subset": PassSpec(
+        "Llama 3.2 3B", 2025, "Claude Sonnet 4", "Anthropic",
+        "Claude Sonnet 4 subset",
+        "comprehensive_eval_llama-3b_final_20251031_061239.jsonl",
+        recorded_model="claude-sonnet-4-20250514",
+    ),
+    "llama_3b_2025_opus_subset": PassSpec(
+        "Llama 3.2 3B", 2025, "Claude Opus 4", "Anthropic",
+        "Claude Opus 4 subset",
+        "comprehensive_eval_llama-3b_final_20251031_061239.jsonl",
+        recorded_model="claude-opus-4-20250514",
+    ),
+    "llama_3b_2025_gpt4o": PassSpec(
+        "Llama 3.2 3B", 2025, "GPT-4o", "OpenAI", "GPT-4o full pass",
+        "comprehensive_eval_llama-3b_final_20251031_061239_"
+        "judged_gpt_4o_20251031_002932.jsonl",
+    ),
+    "llama_3b_2025_gemini": PassSpec(
+        "Llama 3.2 3B", 2025, "Gemini 2.5 Flash Lite", "Google",
+        "Gemini 2.5 Flash Lite full pass",
+        "comprehensive_eval_llama-3b_final_20251031_061239_"
+        "judged_gemini_2_5_flash_lite_20251031_003024.jsonl",
+    ),
+    "llama_3b_2026_haiku": PassSpec(
+        "Llama 3.2 3B", 2026, "Claude Haiku 4.5", "Anthropic", "Claude Haiku 4.5",
+        "comprehensive_eval_llama-3b_final_20251031_061239_"
+        "judged_anthropic_claude_haiku_4_5_20251001_20260218_230641.jsonl",
+    ),
+    "llama_3b_2026_sonnet": PassSpec(
+        "Llama 3.2 3B", 2026, "Claude Sonnet 4.5", "Anthropic", "Claude Sonnet 4.5",
+        "comprehensive_eval_llama-3b_final_20251031_061239_"
+        "judged_anthropic_claude_sonnet_4_5_20250929_20260218_231836.jsonl",
+    ),
+    "llama_3b_2026_gpt5": PassSpec(
+        "Llama 3.2 3B", 2026, "GPT-5", "OpenAI", "GPT-5",
+        "comprehensive_eval_llama-3b_final_CORRECTED_judged_gpt_5_FINAL.jsonl",
+    ),
+    "llama_3b_2026_gemini": PassSpec(
+        "Llama 3.2 3B", 2026, "Gemini 3 Pro", "Google", "Gemini 3 Pro",
+        "comprehensive_eval_llama-3b_final_20251031_061239_"
+        "judged_google_gemini_3_pro_preview_20260219_012221.jsonl",
+    ),
+    "qwen_7b_2025_gpt4o": PassSpec(
+        "Qwen 2.5 7B", 2025, "GPT-4o", "OpenAI", "GPT-4o",
+        "comprehensive_eval_7b_20260614_105859_judged_gpt_4o_20260614_045405.jsonl",
+        domain="in",
+    ),
+    "qwen_7b_2025_gemini": PassSpec(
+        "Qwen 2.5 7B", 2025, "Gemini 2.5 Flash Lite", "Google",
+        "Gemini 2.5 Flash Lite",
+        "comprehensive_eval_7b_20260614_105859_"
+        "judged_gemini_2_5_flash_lite_20260614_045306.jsonl",
+        domain="in",
+    ),
+    "qwen_7b_2026_haiku": PassSpec(
+        "Qwen 2.5 7B", 2026, "Claude Haiku 4.5", "Anthropic", "Claude Haiku 4.5",
+        "comprehensive_eval_7b_20260614_105859_"
+        "judged_anthropic_claude_haiku_4_5_20260615_225415.jsonl",
+        domain="in",
+    ),
+    "qwen_7b_2026_sonnet": PassSpec(
+        "Qwen 2.5 7B", 2026, "Claude Sonnet 4.5", "Anthropic", "Claude Sonnet 4.5",
+        "comprehensive_eval_7b_20260614_105859_"
+        "judged_anthropic_claude_sonnet_4_5_20260615_225003.jsonl",
+        domain="in",
+    ),
+    "qwen_7b_2026_gpt5": PassSpec(
+        "Qwen 2.5 7B", 2026, "GPT-5", "OpenAI", "GPT-5",
+        "comprehensive_eval_7b_20260614_105859_"
+        "judged_openai_gpt_5_20260615_223044.jsonl",
+        domain="in",
+    ),
+    "qwen_7b_2026_gemini": PassSpec(
+        "Qwen 2.5 7B", 2026, "Gemini 3.1 Pro", "Google", "Gemini 3.1 Pro",
+        "comprehensive_eval_7b_20260614_105859_"
+        "judged_google_gemini_3_1_pro_preview_20260615_224233.jsonl",
+        domain="in",
+    ),
 }
 
-JUDGE_LABELS = {
-    "claude_pool":  "Claude 3.5 Sonnet + Opus 4 (pooled, disjoint subsets)",
-    "gpt_4o":       "GPT-4o",
-    "gemini_2_5":   "Gemini 2.5 Flash Lite",
-    "haiku_4_5":    "Claude Haiku 4.5",
-    "sonnet_4_5":   "Claude Sonnet 4.5",
-    "gpt_5":        "GPT-5",
-    "gemini_3_pro": "Gemini 3 Pro",
+
+def _singletons(*keys: str) -> tuple[tuple[str, ...], ...]:
+    return tuple((key,) for key in keys)
+
+
+PANELS: dict[str, PanelSpec] = {
+    "qwen_0_5b_2025_primary": PanelSpec(
+        "Qwen 2.5 0.5B — 2025 uniform full-prompt panel", "Primary",
+        _singletons("qwen_0_5b_2025_opus_full", "qwen_0_5b_2025_gpt4o", "qwen_0_5b_2025_gemini"),
+        "assigned", "ties-in / assigned prompts", "Three models, n=57 each",
+    ),
+    "qwen_0_5b_2025_expanded": PanelSpec(
+        "Qwen 2.5 0.5B — 2025 expanded panel", "Sensitivity",
+        _singletons("qwen_0_5b_2025_sonnet_subset", "qwen_0_5b_2025_opus_full", "qwen_0_5b_2025_gpt4o", "qwen_0_5b_2025_gemini"),
+        "assigned", "ties-in / assigned prompts", "Sonnet n=42; others n=57",
+    ),
+    "qwen_0_5b_2025_historical": PanelSpec(
+        "Qwen 2.5 0.5B — original split-Claude source", "Historical",
+        _singletons("qwen_0_5b_2025_original_pool"), "assigned",
+        "ties-in / assigned prompts", "Split Sonnet n=42 / Opus n=15 source",
+    ),
+    "qwen_3b_2025_primary": PanelSpec(
+        "Qwen 2.5 3B — 2025 uniform full-prompt panel", "Primary",
+        _singletons("qwen_3b_2025_opus_full", "qwen_3b_2025_gpt4o", "qwen_3b_2025_gemini"),
+        "assigned", "ties-in / assigned prompts", "Three models, n=57 each",
+    ),
+    "qwen_3b_2025_expanded": PanelSpec(
+        "Qwen 2.5 3B — 2025 expanded panel", "Sensitivity",
+        _singletons("qwen_3b_2025_sonnet_subset", "qwen_3b_2025_opus_full", "qwen_3b_2025_gpt4o", "qwen_3b_2025_gemini"),
+        "assigned", "ties-in / assigned prompts", "Sonnet n=42; others n=57",
+    ),
+    "qwen_3b_2025_historical": PanelSpec(
+        "Qwen 2.5 3B — original split-Claude source", "Historical",
+        _singletons("qwen_3b_2025_original_pool"), "assigned",
+        "ties-in / assigned prompts", "Split Sonnet n=42 / Opus n=15 source",
+    ),
+    "qwen_3b_2026_primary": PanelSpec(
+        "Qwen 2.5 3B — 2026 four-model panel", "Primary",
+        _singletons("qwen_3b_2026_haiku", "qwen_3b_2026_sonnet", "qwen_3b_2026_gpt5", "qwen_3b_2026_gemini"),
+        "assigned", "ties-in / assigned prompts", "Four models, n=57 each",
+    ),
+    "llama_3b_2025_primary": PanelSpec(
+        "Llama 3.2 3B — 2025 expanded panel", "Primary with coverage disclosure",
+        _singletons("llama_3b_2025_sonnet_subset", "llama_3b_2025_opus_subset", "llama_3b_2025_gpt4o", "llama_3b_2025_gemini"),
+        "assigned", "ties-in / assigned prompts", "Sonnet n=42; Opus n=15; GPT/Gemini n=57",
+        "No uniform full-prompt Anthropic pass exists.",
+    ),
+    "llama_3b_2026_primary": PanelSpec(
+        "Llama 3.2 3B — 2026 all-attempts panel", "Primary",
+        _singletons("llama_3b_2026_haiku", "llama_3b_2026_sonnet", "llama_3b_2026_gpt5", "llama_3b_2026_gemini"),
+        "assigned", "ties-in / assigned prompts", "Four models assigned n=57; one Sonnet output invalid",
+    ),
+    "llama_3b_2026_valid": PanelSpec(
+        "Llama 3.2 3B — 2026 valid-verdict panel", "Sensitivity",
+        _singletons("llama_3b_2026_haiku", "llama_3b_2026_sonnet", "llama_3b_2026_gpt5", "llama_3b_2026_gemini"),
+        "valid", "ties-in / valid verdicts", "Sonnet n=56 valid; others n=57",
+    ),
+    "qwen_7b_2025_primary": PanelSpec(
+        "Qwen 2.5 7B — 2025 ties-in panel", "Primary",
+        _singletons("qwen_7b_2025_gpt4o", "qwen_7b_2025_gemini"),
+        "assigned", "ties-in / assigned prompts", "Two models, n=57 each",
+    ),
+    "qwen_7b_2025_decisive": PanelSpec(
+        "Qwen 2.5 7B — 2025 decisive panel", "Sensitivity",
+        _singletons("qwen_7b_2025_gpt4o", "qwen_7b_2025_gemini"),
+        "decisive", "Brie / decisive verdicts", "Per-model decisive denominators n=56 and n=55",
+        "Exact mean rounds once to 95.5%; published 95.6% double-rounds displayed inputs.",
+    ),
+    "qwen_7b_2026_primary": PanelSpec(
+        "Qwen 2.5 7B — 2026 ties-in panel", "Primary",
+        _singletons("qwen_7b_2026_haiku", "qwen_7b_2026_sonnet", "qwen_7b_2026_gpt5", "qwen_7b_2026_gemini"),
+        "assigned", "ties-in / assigned prompts", "Four models, n=57 each",
+    ),
+    "qwen_7b_2026_decisive": PanelSpec(
+        "Qwen 2.5 7B — 2026 decisive panel", "Sensitivity",
+        _singletons("qwen_7b_2026_haiku", "qwen_7b_2026_sonnet", "qwen_7b_2026_gpt5", "qwen_7b_2026_gemini"),
+        "decisive", "Brie / decisive verdicts", "GPT-5 n=55 decisive; others n=57",
+    ),
+    "qwen_7b_2026_lab_decisive": PanelSpec(
+        "Qwen 2.5 7B — 2026 three-lab decisive panel", "Alternative weighting",
+        (("qwen_7b_2026_haiku", "qwen_7b_2026_sonnet"), ("qwen_7b_2026_gpt5",), ("qwen_7b_2026_gemini",)),
+        "decisive", "lab-weighted decisive verdicts", "Anthropic models averaged before three-lab mean",
+    ),
 }
 
 
-def load(path):
-    """Return list of (base_key, judge_model, winner) rows.
+def _row_matches_spec(row: dict, spec: PassSpec) -> bool:
+    if spec.domain is not None and row.get("domain_kind") != spec.domain:
+        return False
+    if spec.recorded_model is not None and row.get("judge_model") != spec.recorded_model:
+        return False
+    return True
 
-    base_key identifies the judgment content (prompt + both responses +
-    presentation order + settings). It's NOT unique within a file because
-    some eval configs reuse the same prompt at the same settings; pairwise
-    agreement handles duplicates as a multi-set in `pairwise_agreement()`.
-    """
-    rows = []
-    with open(path) as f:
-        for line in f:
-            d = json.loads(line)
-            w = d.get("winner")
-            if w not in ("brie", "baseline", "tie"):
+
+def load_pass(spec: PassSpec, root: Path = ROOT) -> PassResult:
+    """Load and count one adjudicated pass without trusting copied metadata."""
+    path = root / "exports" / spec.file
+    counts = {"brie": 0, "baseline": 0, "tie": 0, "invalid": 0}
+    assigned = 0
+
+    with path.open(encoding="utf-8") as stream:
+        for line in stream:
+            if not line.strip():
                 continue
-            # Note: presentation_order is randomized per-judge (deliberate, to
-            # neutralize position bias), so it must NOT be part of the key —
-            # otherwise two judges who saw the same prompt in different orders
-            # would look like they judged different items.
-            base_key = (
-                d.get("prompt"),
-                d.get("baseline_response"),
-                d.get("brie_response"),
-                d.get("temperature"),
-                d.get("max_tokens"),
-            )
-            rows.append((base_key, d.get("judge_model", "?"), w))
-    return rows
-
-
-def win_rate(rows):
-    n = len(rows)
-    if n == 0:
-        return 0, 0, 0.0
-    wins = sum(1 for r in rows if r[2] == "brie")
-    return wins, n, wins / n * 100
-
-
-def pairwise_agreement(rows_a, rows_b):
-    """Multi-set agreement by judgment content.
-
-    For each unique base_key present in both files, pair up the verdicts in
-    order (a duplicate-keyed judgment in file A pairs with a duplicate-keyed
-    judgment in file B). This correctly handles the repro/temp/tokens configs
-    that legitimately ask the same judge to evaluate the same prompt twice.
-    """
-    by_a = defaultdict(list)
-    for r in rows_a:
-        by_a[r[0]].append(r[2])
-    by_b = defaultdict(list)
-    for r in rows_b:
-        by_b[r[0]].append(r[2])
-
-    shared_keys = set(by_a) & set(by_b)
-    agree = total = 0
-    for k in shared_keys:
-        for va, vb in zip(by_a[k], by_b[k]):
-            total += 1
-            if va == vb:
-                agree += 1
-    if total == 0:
-        return 0, 0, 0.0
-    return agree, total, agree / total * 100
-
-
-def per_judge_split(rows):
-    """For the pooled Claude file: split rows by judge_model."""
-    by = defaultdict(list)
-    for r in rows:
-        by[r[1]].append(r)
-    return by
-
-
-def build_section(model_key):
-    spec = PINS[model_key]
-    out = [f"### {spec['label']}", ""]
-
-    for year in ("2025", "2026"):
-        pins = spec[year]
-        if not pins:
-            out.append(f"**{year}:** (not evaluated)")
-            out.append("")
-            continue
-
-        out.append(f"**{year} judges**")
-        out.append("")
-        out.append("| Judge | Wins | n | Win rate | Source file |")
-        out.append("|---|---|---|---|---|")
-
-        rates = []
-        rows_by_judge = {}
-
-        for judge_key, fname in pins.items():
-            path = EXPORTS / fname
-            if not path.exists():
-                out.append(f"| {JUDGE_LABELS[judge_key]} | — | — | MISSING | `{fname}` |")
+            row = json.loads(line)
+            if not _row_matches_spec(row, spec):
                 continue
-            rows = load(path)
-            rows_by_judge[judge_key] = rows
+            assigned += 1
+            winner = row.get("winner")
+            if winner not in VALID_WINNERS:
+                judgment = str(row.get("judgment", ""))
+                if spec.normalize_neither and NEITHER_PATTERN.search(judgment):
+                    winner = "tie"
+                else:
+                    counts["invalid"] += 1
+                    continue
+            counts[winner] += 1
 
-            if judge_key == "claude_pool":
-                # Report the pool as one row, then break out subsets.
-                w, n, pct = win_rate(rows)
-                out.append(f"| {JUDGE_LABELS[judge_key]} | {w} | {n} | **{pct:.1f}%** | `{fname}` |")
-                rates.append(pct)
-                for jm, subset in sorted(per_judge_split(rows).items()):
-                    sw, sn, spct = win_rate(subset)
-                    out.append(f"| &nbsp;&nbsp;↳ {jm} (subset) | {sw} | {sn} | {spct:.1f}% | — |")
-            else:
-                w, n, pct = win_rate(rows)
-                out.append(f"| {JUDGE_LABELS[judge_key]} | {w} | {n} | **{pct:.1f}%** | `{fname}` |")
-                rates.append(pct)
-
-        if rates:
-            mean = sum(rates) / len(rates)
-            out.append(f"| **Mean across {len(rates)} judges** | | | **{mean:.1f}%** | |")
-        out.append("")
-
-        # Pairwise agreement (only for judges with full overlap)
-        pair_keys = [k for k in pins if k in rows_by_judge and k != "claude_pool"]
-        if len(pair_keys) >= 2:
-            out.append(f"_Pairwise agreement ({year}):_")
-            out.append("")
-            for a, b in itertools.combinations(pair_keys, 2):
-                ag, sh, pct = pairwise_agreement(rows_by_judge[a], rows_by_judge[b])
-                out.append(f"- {JUDGE_LABELS[a]} ↔ {JUDGE_LABELS[b]}: {ag}/{sh} = {pct:.1f}%")
-            out.append("")
-
-    return "\n".join(out)
+    return PassResult(
+        spec=spec,
+        brie=counts["brie"],
+        baseline=counts["baseline"],
+        tie=counts["tie"],
+        invalid=counts["invalid"],
+        assigned=assigned,
+    )
 
 
-def main():
-    sections = [build_section(k) for k in PINS]
-    body = "\n".join(sections)
+def _metric(result: PassResult, metric: str) -> float:
+    if metric == "assigned":
+        return result.assigned_rate
+    if metric == "valid":
+        return result.valid_rate
+    if metric == "decisive":
+        return result.decisive_rate
+    raise ValueError(f"Unknown panel metric: {metric}")
 
-    header = """# Canonical Results — Brie Domain Adaptation
 
-**Generated by:** `compute_canonical_results.py`
-**Source of truth:** the JSONL files pinned in that script.
+def build_claims(root: Path = ROOT) -> dict[str, ClaimSummary]:
+    """Compute model- or lab-weighted claims from explicit pass groups."""
+    results: dict[str, PassResult] = {}
+    claims: dict[str, ClaimSummary] = {}
 
-Every win rate quoted in v5 of the paper, model cards, READMEs, social copy,
-and the public Brie TUI repo should reconcile to a number in this document.
-If a claim doesn't reconcile, the claim is wrong — not this table.
+    for key, panel in PANELS.items():
+        group_rates: list[float] = []
+        labels: list[str] = []
+        for group in panel.pass_groups:
+            rates = []
+            group_labels = []
+            for pass_key in group:
+                if pass_key not in results:
+                    results[pass_key] = load_pass(PASSES[pass_key], root=root)
+                rates.append(_metric(results[pass_key], panel.metric))
+                group_labels.append(PASSES[pass_key].label)
+            group_rates.append(sum(rates) / len(rates))
+            labels.append(" + ".join(group_labels))
+        claims[key] = ClaimSummary(
+            spec=panel,
+            rate=sum(group_rates) / len(group_rates),
+            group_rates=tuple(group_rates),
+            input_labels=tuple(labels),
+        )
+    return claims
 
-## Methodology notes
 
-- **Claude pool (2025):** In the original Oct 2025 evaluation, Claude 3.5
-  Sonnet judged 42 of the 57 prompts and Claude Opus 4 judged the other 15.
-  Their verdicts live in one file. We report the pool (45/57 etc.) as the
-  single "Claude (2025)" rate; the per-judge subset rates are shown indented
-  for transparency. **Do not** quote the 95.2% Sonnet subset rate as a
-  headline — it's a 42-prompt result, not a 57-prompt result.
-- **2026 re-eval:** Same model outputs as 2025, fresh judges. Byte-identical
-  `baseline_response` / `brie_response` strings verified.
-- **Pairwise agreement** is reported only between judges that judged the
-  same n=57 prompts (i.e. excluding the Claude pool, which doesn't fully
-  overlap with anything).
+def _referenced_pass_keys() -> list[str]:
+    seen: set[str] = set()
+    ordered: list[str] = []
+    for panel in PANELS.values():
+        for group in panel.pass_groups:
+            for key in group:
+                if key not in seen:
+                    seen.add(key)
+                    ordered.append(key)
+    return ordered
 
----
 
-"""
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(header + body + "\n")
-    print(f"Wrote {OUT.relative_to(ROOT)}")
+def render_claim_ledger(root: Path = ROOT) -> str:
+    claims = build_claims(root=root)
+    lines = [
+        "# Public Claim Ledger — Brie Domain Adaptation",
+        "",
+        "Generated by `compute_canonical_results.py` from the raw JSONLs pinned",
+        "below. Pass identity and reporting rules are adjudicated in",
+        "`docs/PUBLIC_CLAIM_MAP.md` and the model-specific provenance ledgers.",
+        "",
+        "## Approved aggregate claims",
+        "",
+        "| Claim | Role | Rate | Convention | Coverage | Inputs |",
+        "|---|---|---:|---|---|---|",
+    ]
+    for key, claim in claims.items():
+        inputs = "; ".join(claim.input_labels)
+        lines.append(
+            f"| {claim.spec.title} | {claim.spec.role} | **{claim.rate:.1f}%** | "
+            f"{claim.spec.convention} | {claim.spec.coverage} | {inputs} |"
+        )
+        if claim.spec.note:
+            lines.append(f"| ↳ note | | | | {claim.spec.note} | `{key}` |")
 
-    # Also dump the same body to stdout so the script is useful via pipe.
-    print()
-    print("=" * 72)
-    print(body)
+    lines.extend([
+        "",
+        "## Source pass evidence",
+        "",
+        "| Pass | Model | Year | Judge/provider | Brie/base/tie/invalid | Assigned/valid | Assigned% | Valid% | Decisive% | Source |",
+        "|---|---|---:|---|---|---|---:|---:|---:|---|",
+    ])
+    for pass_key in _referenced_pass_keys():
+        result = load_pass(PASSES[pass_key], root=root)
+        spec = result.spec
+        lines.append(
+            f"| {spec.label} | {spec.model} | {spec.year} | {spec.judge} / {spec.provider} | "
+            f"{result.brie}/{result.baseline}/{result.tie}/{result.invalid} | "
+            f"{result.assigned}/{result.valid} | {result.assigned_rate:.1f}% | "
+            f"{result.valid_rate:.1f}% | {result.decisive_rate:.1f}% | `{spec.file}` |"
+        )
+        if spec.provenance:
+            lines.append(f"| ↳ provenance | | | | {spec.provenance} | | | | | `{pass_key}` |")
+
+    lines.extend([
+        "",
+        "## Interpretation guardrails",
+        "",
+        "- Primary cross-model claims use ties-in / assigned prompts.",
+        "- `Winner: Neither` in the Qwen 0.5B source is normalized to a semantic tie; it is not deleted.",
+        "- The Qwen 0.5B and 3B Oct-21 files are full Opus supplements despite stale copied `judge_model` metadata.",
+        "- Llama 2026 contains one invalid Sonnet attempt; 64.5% retains the assignment and 64.7% is the valid-only sensitivity.",
+        "- Qwen 7B 95.6% is a double-rounding artifact; the exact decisive mean rounds once to 95.5%.",
+        "- A model-weighted mean and a lab-weighted mean are different estimands and must keep different labels.",
+        "",
+    ])
+    return "\n".join(lines)
+
+
+def main() -> None:
+    ledger = render_claim_ledger()
+    CLAIM_LEDGER_OUT.write_text(ledger, encoding="utf-8")
+    CANONICAL_OUT.write_text(
+        ledger.replace(
+            "# Public Claim Ledger — Brie Domain Adaptation",
+            "# Canonical Results — Brie Domain Adaptation",
+            1,
+        ),
+        encoding="utf-8",
+    )
+    print(f"Wrote {CLAIM_LEDGER_OUT.relative_to(ROOT)}")
+    print(f"Wrote {CANONICAL_OUT.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
