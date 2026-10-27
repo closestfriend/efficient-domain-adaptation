@@ -9,7 +9,7 @@ The separately maintained public code/method mirror is
 [`closestfriend/efficient-domain-adaptation`](https://github.com/closestfriend/efficient-domain-adaptation).
 It has a distinct Git history and is not the research keeper.
 
-## Publication status
+## Overview
 
 - Stable concept DOI: [10.5281/zenodo.17657737](https://doi.org/10.5281/zenodo.17657737)
 - Published paper v5: [Zenodo record 20723617](https://zenodo.org/records/20723617)
@@ -34,7 +34,7 @@ is packaging of that lineage, not a separately evaluated result. Qwen3, DPO,
 other merged/GGUF builds, and HF Jobs artifacts are experimental unless a future
 release explicitly promotes them.
 
-## Reconciled results
+## Benchmark Results
 
 Primary rates retain ties and assigned prompts in the denominator.
 
@@ -102,7 +102,7 @@ containing `_CORRECTED` records the winner-label correction for the known
 presentation-order parser bug; it does not imply that later files supersede
 the pass identity documented in the provenance ledgers.
 
-## Evaluation limitations
+## Scope & Evaluation Methodology
 
 - The study uses LLM judges rather than human preference panels.
 - Some 2025 panels have unequal prompt coverage; those aggregates are labeled.
