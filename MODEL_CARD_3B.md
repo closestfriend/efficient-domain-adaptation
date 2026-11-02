@@ -76,7 +76,7 @@ LoRA adapter for Qwen/Qwen2.5-3B-Instruct specializing in continental philosophy
 
 ## Overview
 
-This model is part of a controlled study comparing how different architectures handle fine-tuning on specialized philosophical and creative discourse. The model was trained on 1,213 examples authored by the researcher through iterative discussions, using LLMs as authoring tools, to observe architectural differences in preserving:
+This model is part of a controlled study comparing how different architectures handle fine-tuning on specialized philosophical and creative discourse. The model was trained on 595 unique prompt–response pairs over 202 prompts (1,213 rows before de-duplication), curated from the researcher's own LLM conversations, to observe architectural differences in preserving:
 
 - Continental philosophical analysis (phenomenology, existentialism, critical theory)
 - Speculative and experimental thinking
@@ -87,7 +87,7 @@ This model is part of a controlled study comparing how different architectures h
 
 - **Base Model:** Qwen/Qwen2.5-3B-Instruct
 - **Training Method:** LoRA (Low-Rank Adaptation)
-- **Training Data:** 1,213 original examples authored by the researcher
+- **Training Data:** 595 unique prompt–response pairs over 202 prompts (1,213 rows before de-duplication), curated from the researcher's own LLM conversations
 - **Training Duration:** 2 epochs (290 steps, ~1-2 hours on NVIDIA RTX 5090)
 - **Adapter Size:** ~14MB
 - **License:** Apache 2.0
@@ -127,7 +127,7 @@ Blind A/B testing comparing Brie against baseline Qwen 2.5 3B Instruct. Presenta
 
 ## Architecture Comparison
 
-The same dataset of 1,213 original examples authored by the researcher was fine-tuned across multiple base architectures to study how model design affects philosophical reasoning capabilities:
+The same corpus of 595 unique prompt–response pairs (1,213 rows before de-duplication) was fine-tuned across multiple base architectures to study how model design affects philosophical reasoning capabilities:
 
 | Base Architecture | Win Rate vs Baseline | Judges | Sample Size |
 |------------------|---------------------|-------|-------------|
@@ -291,7 +291,7 @@ print(response)
 
 1. **Domain Specialization:** Optimized for philosophy and creative writing. Out-of-domain performance is at parity (50-60%), not improved.
 
-2. **Training Data Scope:** 1,213 examples authored by the researcher, drawn from years of philosophical discussions with LLMs - demonstrating a reproducible approach for domain-specific fine-tuning.
+2. **Training Data Scope:** 595 unique prompt–response pairs over 202 prompts (1,213 rows before de-duplication), curated from years of philosophical discussions with LLMs - demonstrating a reproducible approach for domain-specific fine-tuning.
 
 3. **Size Constraints:** While 3B is significantly better than 0.5B, it's still a relatively small model. Qwen 2.5 7B would likely show further improvements.
 
@@ -315,7 +315,7 @@ A critical bug in winner determination logic was discovered during evaluation (i
 
 ## Training Data
 
-The model was trained on 1,213 examples authored by the researcher through iterative discussions, using LLMs as authoring tools. This LLM-assisted data authoring methodology achieved 72-97% win rates across different judge generations, demonstrating a reproducible approach for domain-specific fine-tuning.
+The model was trained on 595 unique prompt–response pairs over 202 prompts (1,213 rows before de-duplication), curated from the researcher's own LLM conversations. This LLM-assisted data authoring methodology achieved 72-97% win rates across different judge generations, demonstrating a reproducible approach for domain-specific fine-tuning.
 
 **Data Authoring Process:** Training data was authored using Claude (Anthropic), ChatGPT (OpenAI), Mistral, and Kimi as discussion partners. Notably, no training data was generated using Qwen or Llama models to prevent potential data contamination in fine-tuning experiments.
 
@@ -329,7 +329,7 @@ The dataset covers:
 
 ### Multi-Response Sampling Methodology
 
-A key methodological innovation: rather than single responses per prompt, the training data contains **202 unique prompts with multiple high-quality responses per prompt** (averaging ~6 responses each, totaling 1,213 examples).
+A key methodological innovation: rather than single responses per prompt, the training data contains **202 unique prompts with multiple high-quality responses per prompt** (averaging ~3 unique responses each: 595 unique pairs across 1,213 rows before de-duplication).
 
 **Why This Matters:**
 - The model learns the **distribution of valid responses** rather than memorizing fixed prompt-response pairs
@@ -337,7 +337,7 @@ A key methodological innovation: rather than single responses per prompt, the tr
 - Explains strong generalization despite relatively few unique prompts
 - Provides robustness: model learns what makes a response valid, not just one "correct" answer
 
-This multi-response approach is critical to understanding why 1,213 examples achieve 72-97% win rates—the model learns patterns and variance, not memorization.
+This multi-response approach is critical to understanding why a de-duplicated corpus of 595 pairs achieves 72-97% win rates—the model learns patterns and variance, not memorization.
 
 **Reference:** This approach aligns with cognitive grounding principles (causal, compositional, revisable reasoning) discussed in the paper.
 

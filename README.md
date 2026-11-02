@@ -1,13 +1,14 @@
 # Brie Domain Adaptation Research
 
-This is the canonical research home for Brie: a small-data LoRA study using
-1,213 researcher-authored examples in continental philosophy, speculative
-reasoning, and creative/contemplative writing. It contains training code, raw
-evaluation outputs, provenance ledgers, manuscript sources, and release work.
+This is the public code and method release for Brie: a small-data LoRA study on
+a curated corpus of 595 unique prompt–response pairs over 202 prompts (1,213
+rows before de-duplication), drawn from the researcher's own LLM conversations
+in continental philosophy, speculative reasoning, and creative/contemplative
+writing.
 
-The separately maintained public code/method mirror is
-[`closestfriend/efficient-domain-adaptation`](https://github.com/closestfriend/efficient-domain-adaptation).
-It has a distinct Git history and is not the research keeper.
+The canonical research home — training, raw evaluation, provenance ledgers and
+manuscript sources — is a separate, private repository. This release carries a
+distinct Git history and is not the research keeper.
 
 ## Overview
 
