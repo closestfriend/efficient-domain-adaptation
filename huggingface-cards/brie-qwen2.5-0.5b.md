@@ -17,7 +17,7 @@ tags:
 
 This LoRA adapter for `Qwen/Qwen2.5-0.5B-Instruct` is the smallest published
 Brie model and the first point in the paper's Qwen scale comparison. It was
-trained on the 1,153-example snapshot of a researcher-authored corpus in
+trained on the 1,153-row snapshot of a corpus curated from the researcher's own LLM conversations in
 philosophy and creative writing (see the paper's Section 7.2).
 
 Paper: [Human-Curated Data Authoring with LLMs: A Small-Data Approach to
@@ -55,8 +55,7 @@ Complete pass identities, hashes, and reporting decisions are documented in
 - Method: LoRA, rank 16, alpha 32, dropout 0.05 (earlier cards stated rank 8
   / alpha 16; the shipped `adapter_config.json` is authoritative)
 - Target modules: `q_proj`, `v_proj`
-- Training corpus: the 1,153-example snapshot of the researcher-authored
-  corpus (see the paper's Section 7.2)
+- Training corpus: the 1,153-row snapshot of the corpus curated from the researcher's own LLM conversations (see the paper's Section 7.2)
 - Training: configured for 2 epochs (290 steps) with best-checkpoint
   selection; **this published adapter is checkpoint-200 (epoch ≈1.38), the
   best-validation-loss checkpoint, and is the adapter the paper evaluated**

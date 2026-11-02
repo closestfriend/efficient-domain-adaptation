@@ -17,7 +17,7 @@ tags:
 
 This is a LoRA adapter for `meta-llama/Llama-3.2-3B-Instruct`, trained on the
 full 1,213-row corpus — which includes the 60 validation rows, whereas the
-Qwen 2.5 adapters used the 1,153-example snapshot (see the paper's Section
+Qwen 2.5 adapters used the 1,153-row snapshot (see the paper's Section
 7.2). It is the paper's cross-architecture comparison artifact.
 
 Paper: [Human-Curated Data Authoring with LLMs: A Small-Data Approach to
@@ -53,7 +53,7 @@ Complete pass identities, counts, hashes, and aggregation decisions are in
 - Base model: `meta-llama/Llama-3.2-3B-Instruct`
 - Method: LoRA, rank 16, alpha 32, dropout 0.05
 - Target modules: `q_proj`, `v_proj`
-- Training corpus: the full 1,213-row researcher-authored corpus, including
+- Training corpus: the full 1,213-row corpus curated from the researcher's own LLM conversations, including
   the 60 validation rows (see the paper's Section 7.2)
 - Training: configured for 2 epochs (304 steps) with best-checkpoint
   selection; this published adapter is checkpoint-300 (epoch ≈1.97, the

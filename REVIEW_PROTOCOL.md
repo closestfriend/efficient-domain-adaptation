@@ -30,7 +30,7 @@ This document establishes a review process for any work before it enters the pub
 
 ### 5. No Overselling
 - Real numbers without spin: "75.4% win rate" not "Strong 75% win rate"
-- Factual: "Trained on 1,213 examples" not "Extensively trained"
+- Factual: "Trained on 595 unique prompt–response pairs over 202 prompts (1,213 rows before de-duplication)" not "Extensively trained"
 - Neutral: "Tested across 3 architectures" not "Rigorous multi-architecture study"
 
 ## Red Flags to Catch
@@ -74,7 +74,7 @@ Before any public release:
 > "Our novel fine-tuning approach achieves state-of-the-art results, significantly outperforming baseline with a groundbreaking 91% win rate across comprehensive benchmarks."
 
 **Write:**
-> "Fine-tuned on 1,213 examples. In blind A/B testing (n=57), judges preferred this model in 91.2% of comparisons. Tested on philosophy and creative writing tasks. See EVALUATION.md for methodology."
+> "Fine-tuned on 595 unique prompt–response pairs over 202 prompts (1,213 rows before de-duplication). In blind A/B testing (n=57), judges preferred this model in 91.2% of comparisons. Tested on philosophy and creative writing tasks. See EVALUATION.md for methodology."
 
 ## Reviewer Role
 

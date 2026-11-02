@@ -16,7 +16,7 @@ tags:
 # Brie v2 3B
 
 Brie v2 3B is a LoRA adapter for `Qwen/Qwen2.5-3B-Instruct`, trained on the
-1,153-example snapshot of a researcher-authored corpus in continental
+1,153-row snapshot of a corpus curated from the researcher's own LLM conversations in continental
 philosophy, speculative reasoning, and creative/contemplative writing (the
 full corpus is 1,213 rows including validation; see the paper's Section 7.2).
 
@@ -65,7 +65,7 @@ claim ledger.
 - Base model: `Qwen/Qwen2.5-3B-Instruct`
 - Method: LoRA, rank 16, alpha 32, dropout 0.05
 - Target modules: `q_proj`, `v_proj`
-- Training corpus: the 1,153-example snapshot of a corpus authored by the
+- Training corpus: the 1,153-row snapshot of a corpus authored by the
   researcher with LLMs used as discussion and authoring tools (595 unique
   prompt–response pairs across 202 prompts; see the paper's Section 7.2)
 - Training: configured for 2 epochs (290 steps) with best-checkpoint

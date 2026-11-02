@@ -16,9 +16,8 @@ tags:
 # Brie v2 7B
 
 Brie v2 7B is a LoRA adapter for `Qwen/Qwen2.5-7B-Instruct`, trained on the
-full 1,213-row snapshot of the researcher-authored philosophy and
-creative-writing corpus (the same file as the Llama adapter; the Qwen 2.5
-0.5B/3B adapters used its 1,153-example subset — see the paper's Section
+full 1,213-row snapshot of the philosophy and creative-writing corpus curated from the researcher's own LLM conversations (the same file as the Llama adapter; the Qwen 2.5
+0.5B/3B adapters used its 1,153-row subset — see the paper's Section
 7.2).
 
 Paper: [Human-Curated Data Authoring with LLMs: A Small-Data Approach to
@@ -69,7 +68,7 @@ in `docs/QWEN_7B_JUDGE_PROVENANCE.md` in the paper repository.
 - Base model: `Qwen/Qwen2.5-7B-Instruct`
 - Method: LoRA, rank 16, alpha 32, dropout 0.1
 - Target modules: `q_proj`, `v_proj`
-- Training corpus: the full 1,213-row researcher-authored corpus, including
+- Training corpus: the full 1,213-row corpus curated from the researcher's own LLM conversations, including
   the 60 validation rows (see the paper's Section 7.2)
 - Training: 1 epoch (152 steps); this published adapter is the final
   checkpoint-152, promoted to the repository root on 2026-06-02 and loaded
