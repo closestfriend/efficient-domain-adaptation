@@ -245,7 +245,7 @@ Created by [nshk]
 
 ## Model Card Contact
 
-For questions or feedback: [hnshokrian@gmail.com]
+For questions or feedback: [hunter@hnsk.site]
 
 ---
 

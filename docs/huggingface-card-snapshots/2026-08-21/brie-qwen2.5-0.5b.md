@@ -277,7 +277,7 @@ Created by Hunter Noah Shokrian Karman
 
 ## Model Card Contact
 
-For questions or feedback: hnshokrian@gmail.com
+For questions or feedback: hunter@hnsk.site
 
 ## Links
 

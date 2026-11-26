@@ -27,7 +27,7 @@ blocks below follow that convention:
    v6 would leave a phantom-missing v5). Aligns all three schemes at 5: Zenodo
    version field `5`, PDF `karman-2026-small-data-domain-adaptation-v5.pdf`,
    internal self-label "v5" (which the reconciliation §0 note already uses).
-2. **Contact email.** ✅ RESOLVED → `hunter@hnsk.site` (was `hnshokrian@gmail.com`).
+2. **Contact email.** ✅ RESOLVED → `hunter@hnsk.site`.
 3. **Gemini judge substitution.** The 7B 2026 panel uses `gemini-3.1-pro`
    (Google's current Pro judge; `gemini-3-pro(-preview)` retired). The 3B/Llama
    used `gemini-3-pro-preview`. Note as a one-point-release substitution (my

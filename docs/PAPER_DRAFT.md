@@ -2,7 +2,7 @@
 
 **Authors:** Hunter Karman  
 **Affiliation:** Independent Researcher  
-**Contact:** hnshokrian@gmail.com  
+**Contact:** hunter@hnsk.site  
 **Code:** https://github.com/closestfriend/efficient-domain-adaptation  
 **Models:** https://huggingface.co/closestfriend  
 **Date:** November 2025
