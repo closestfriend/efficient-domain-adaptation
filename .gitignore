@@ -45,3 +45,7 @@ external/
 .local.env
 !.env.example
 !.env.sample
+
+.agents/
+.claude/
+.codex/

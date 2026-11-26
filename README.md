@@ -96,7 +96,6 @@ valid denominators.
 - Raw judged outputs: `exports/`
 - 7B generation/evaluation: `evaluation/brie-7b/`
 - Paper sources, figures, and publication ledgers: `docs/`
-- Workspace lineage and keeper decisions: `LANDSCAPE.md`
 
 Raw exports and historical drafts are retained for auditability. A filename
 containing `_CORRECTED` records the winner-label correction for the known
